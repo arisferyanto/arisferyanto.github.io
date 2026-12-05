@@ -3,6 +3,34 @@
     <channel>
         <title>Grid</title>
         <item>
+            <title>2.0</title>
+            <pubDate>Sat, 05 Dec 2026 19:48:39 +0000</pubDate>
+            <description><![CDATA[<h2>Grid 2.0</h2>
+<p>Grid 2.0 introduces Grid Pro, with new features for people who want more from their windows.</p>
+<h3>New in Grid Pro</h3>
+<ul>
+  <li><b>Dock auto-hide:</b> Grid hides the Dock when a window needs the space and shows it again when it doesn't. Turn it on from the menu bar.</li>
+  <li><b>Saved layouts:</b> save where your windows are, and Grid restores them when you reconnect the same displays.</li>
+  <li>Thirds and title-bar gestures.</li>
+</ul>
+<p>Snapping windows with drag and keyboard shortcuts stays free. Every new install includes a Pro trial, and existing licenses carry over.</p>
+<h3>Improvements</h3>
+<ul>
+  <li>Requires macOS 13 Ventura or later.</li>
+  <li>Updated for the latest macOS, including the new Privacy &amp; Security settings.</li>
+  <li>Launch at login now uses the macOS login items system.</li>
+  <li>Smaller download.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+  <li>Fixed a crash at launch on recent macOS versions.</li>
+  <li>The Right Third shortcut now works.</li>
+</ul>
+]]></description>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://macgrid.app/download/Grid-2.0.dmg" sparkle:version="17" sparkle:shortVersionString="2.0" length="2842255" type="application/octet-stream" sparkle:edSignature="qvUotZ/OsM4EmSaj4wQubMz04D/28u7p01Mjdfa/bm2vuxrmKgaO490UTNXE02+Vy5pB2DqG0ZXXMftumT0yCw=="/>
+        </item>
+        <item>
             <title>1.0.5</title>
             <pubDate>Thu, 22 Oct 2020 12:25:23 +0700</pubDate>
             <sparkle:minimumSystemVersion>10.10</sparkle:minimumSystemVersion>
