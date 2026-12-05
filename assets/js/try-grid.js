@@ -66,6 +66,7 @@
   // Trackpad and Magic Mouse swipes arrive as wheel events.
   var acc = { x: 0, y: 0 };
   var active = false;
+  var lastDir = null;
   var lastFire = 0;
   var idle = null;
 
@@ -77,15 +78,23 @@
     acc.x += event.deltaX;
     acc.y += event.deltaY;
     clearTimeout(idle);
-    idle = setTimeout(function () { active = false; acc = { x: 0, y: 0 }; }, 450);
+    // A gesture ends after a short pause. The browser has no "fingers lifted" signal, and the
+    // momentum scrolling that follows a flick keeps arriving here as more of the same gesture.
+    idle = setTimeout(function () { active = false; lastDir = null; acc = { x: 0, y: 0 }; }, 450);
 
     var now = Date.now();
-    if (Math.max(Math.abs(acc.x), Math.abs(acc.y)) < 24 || now - lastFire < 300) return;
+    var ax = Math.abs(acc.x), ay = Math.abs(acc.y);
+    // The first move needs a short swipe; a change of direction mid-gesture needs a clearer one.
+    if (Math.max(ax, ay) < (active ? 60 : 24) || now - lastFire < 300) return;
+    // Ignore diagonal drift: one axis has to clearly win.
+    if (Math.max(ax, ay) < 1.6 * Math.min(ax, ay)) { acc = { x: 0, y: 0 }; return; }
 
     // With macOS natural scrolling (the default), moving fingers left scrolls content right: deltaX > 0.
-    var horizontal = Math.abs(acc.x) > Math.abs(acc.y);
-    var dir = horizontal ? (acc.x > 0 ? 'left' : 'right') : (acc.y > 0 ? 'up' : 'down');
+    var dir = ax > ay ? (acc.x > 0 ? 'left' : 'right') : (acc.y > 0 ? 'up' : 'down');
     acc = { x: 0, y: 0 };
+    // Carrying on in the same direction (a long swipe, or its momentum) changes nothing.
+    if (active && dir === lastDir) return;
+    lastDir = dir;
     lastFire = now;
     var shift = event.shiftKey;
 
