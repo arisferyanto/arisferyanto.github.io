@@ -26,7 +26,7 @@ language: en
 google_analytics: GTM-KGKSXDF
 
 # Build settings
-remote_theme: chrisrhymes/bulma-clean-theme
+remote_theme: chrisrhymes/bulma-clean-theme@v0.14.0  # pinned: newer versions moved to Bulma 1 and break _sass/_main.scss
 # theme: bulma-clean-theme
 plugins:
   - jekyll-feed
