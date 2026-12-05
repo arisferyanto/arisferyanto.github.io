@@ -1,0 +1,13 @@
+{%- assign g = site.data.grid -%}
+{%- comment -%} Pass inverted=true on coloured backgrounds. {%- endcomment -%}
+<div class="buttons is-centered">
+  <a href="{{ g.download_url }}" class="button is-medium has-text-weight-semibold {% if include.inverted %}is-white has-text-primary{% else %}is-primary{% endif %}" onclick="window.dataLayer && dataLayer.push({'event': 'download-button-click'});">
+    <span class="icon"><i class="fas fa-download"></i></span>
+    <span>Free download</span>
+  </a>
+  <a href="{{ g.paddle.checkout_url }}" class="button is-medium buy-button {% if include.inverted %}is-white is-outlined{% else %}is-primary is-outlined{% endif %}" data-product="{{ g.paddle.product }}">
+    <span class="icon"><i class="fas fa-shopping-cart"></i></span>
+    <span>Buy for <span class="grid-price">${{ g.price }}</span></span>
+  </a>
+</div>
+<p class="is-size-6 mt-2">{{ g.trial_days }}-day free trial · One-time purchase · Version {{ g.version }} · <a href="/changelog/" class="{% if include.inverted %}has-text-white is-underlined{% endif %}">What's new</a></p>

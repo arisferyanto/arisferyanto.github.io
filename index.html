@@ -24,19 +24,7 @@ image: /assets/img/trackpad.png
       </div>
       <h1 class="title">The fast, easy way to organize windows on your Mac</h1>
       <p class="subtitle">Snap windows by using gestures, keyboard shortcuts, dragging to corners, or menu bar.</p>
-      <a href="/download/Grid-1.4.dmg" class="button is-primary is-medium has-text-weight-semibold" onclick="dataLayer.push({'event': 'download-button-click'});">
-        <span class="icon">
-            <i class="fas fa-download"></i>
-        </span>
-        <span>Free download</span>
-      </a>
-      <a href="#" class="button is-primary is-outlined is-medium ml-3" onclick="Paddle.Checkout.open({product: 634327})">
-        <span class="icon">
-            <i class="fas fa-shopping-cart"></i>
-        </span>
-        <span>Buy now</span>
-      </a>
-      <p class="subtitle is-6 mt-2">*One week free trial</p>
+      {% include buy-buttons.html %}
     </div>
   </div>
 </section>
@@ -49,8 +37,8 @@ image: /assets/img/trackpad.png
           <span class="icon is-large">
             <i class="fas fa-laptop fa-2x"></i>
           </span>
-          <p class="is-size-4 has-text-weight-bold">Works with macOS Monterey</p>
-          <p class="subtitle">OS X 10.10 and higher.</p>
+          <p class="is-size-4 has-text-weight-bold">Works with macOS {{ site.data.grid.macos.latest }}</p>
+          <p class="subtitle">Tested on macOS {{ site.data.grid.macos.tested }}. Runs on {{ site.data.grid.macos.minimum }} and later.</p>
         </div>
         <div class="column has-text-centered">
           <span class="icon is-large">
@@ -83,6 +71,7 @@ image: /assets/img/trackpad.png
   </div>
 </section>
 
+<div id="features"></div>
 <section class="hero is-medium is-light" id="gestures">
   <div class="hero-body">
     <div class="container has-text-centered">
@@ -143,25 +132,9 @@ image: /assets/img/trackpad.png
   </div>
 </section>
 
-<section class="hero is-large is-primary" id="download">
-  <div class="hero-body">
-    <div class="container has-text-centered">
-      <a href="/download/Grid-1.4.dmg" class="button is-primary is-inverted is-medium has-text-weight-semibold" onclick="dataLayer.push({'event': 'download-button-click'});">
-        <span class="icon">
-            <i class="fas fa-download"></i>
-        </span>
-        <span>Free download</span>
-      </a>
-      <a href="#" class="button is-primary is-inverted is-outlined is-medium ml-3" onclick="Paddle.Checkout.open({product: 634327})">
-        <span class="icon">
-            <i class="fas fa-shopping-cart"></i>
-        </span>
-        <span>Buy now</span>
-      </a>
-      <p class="subtitle is-6 mt-2">*One week free trial</p>
-    </div>
-  </div>
-</section>
+{% include grid2.html %}
+
+{% include pricing.html %}
 
 <section class="hero is-large">
   <div class="hero-body">
@@ -229,7 +202,7 @@ image: /assets/img/trackpad.png
       <h2 class="title">Frequently asked.</h2>
       <div class="my-6">
         <p class="has-text-weight-bold">Does the license work for more than one Mac? How many can I use the license on?</p>
-        <p>One Grid license can be used for up to 3 activations.</p>
+        <p>One Grid license can be used for up to {{ site.data.grid.activations }} activations.</p>
       </div>
       <div class="my-6">
         <p class="has-text-weight-bold">Why is Grid not on the App Store?</p>
@@ -241,12 +214,29 @@ image: /assets/img/trackpad.png
       </div>
       <div class="my-6">
         <p class="has-text-weight-bold">What are the system requirements?</p>
-        <p>OS X 10.10 and higher.</p>
+        <p>Grid {{ site.data.grid.version }} runs on {{ site.data.grid.macos.minimum }} and later, and was last tested on macOS {{ site.data.grid.macos.tested }} in {{ site.data.grid.macos.checked }}.</p>
       </div>
       <div class="my-6">
         <p class="has-text-weight-bold">Can I install using <a href="https://brew.sh" target="_blank">Homebrew</a>?</p>
         <p>Yes, you can use <span class="is-family-monospace has-background-light px-2 inline-code"><strong>brew</strong> install grid</span>.</p>
+        <div class="my-6">
+        <p class="has-text-weight-bold">How much does Grid cost?</p>
+        <p><span class="grid-price">${{ site.data.grid.price }}</span>, once. No subscription. Try it free for {{ site.data.grid.trial_days }} days first.</p>
       </div>
+      <div class="my-6">
+        <p class="has-text-weight-bold">What's new in the latest version?</p>
+        <p>See the <a href="/changelog/">changelog</a> for every release.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero is-medium is-primary" id="get-grid">
+  <div class="hero-body">
+    <div class="container has-text-centered">
+      <p class="title">Get your windows in order.</p>
+      {% include buy-buttons.html inverted=true %}
     </div>
   </div>
 </section>
@@ -360,8 +350,4 @@ image: /assets/img/trackpad.png
     bottom: '15%',
     right: '15%',
   }, '-=1500')
-</script>
-<script src="https://cdn.paddle.com/paddle/paddle.js"></script>
-<script type="text/javascript">
-	Paddle.Setup({ vendor: 122455 });
 </script>

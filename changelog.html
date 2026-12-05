@@ -1,0 +1,23 @@
+---
+permalink: /changelog/
+layout: default
+title: Changelog
+subtitle: What's new in Grid.
+description: Release notes for every version of Grid, the window manager for macOS.
+---
+{%- assign g = site.data.grid -%}
+<div class="columns is-centered">
+  <div class="column is-8">
+    <div class="notification is-primary is-light">
+      Grid {{ g.version }} was last tested on macOS {{ g.macos.tested }} in {{ g.macos.checked }}.
+      <a href="{{ g.download_url }}">Download Grid {{ g.version }}</a>
+    </div>
+    {% for release in site.data.releases %}
+    <article class="release" id="v{{ release.version | replace: '.', '-' }}">
+      <h2 class="title is-4 mb-1">Grid {{ release.version }}</h2>
+      <p class="has-text-grey mb-3"><time datetime="{{ release.date | date: '%Y-%m-%d' }}">{{ release.date | date: "%B %-d, %Y" }}</time></p>
+      {% if release.notes %}<div class="content">{{ release.notes }}</div>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</div>

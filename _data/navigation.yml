@@ -1,7 +1,9 @@
-- name: Download
-  link: /#download
-- name: Privacy
-  link: /#privacy
+- name: Features
+  link: /#features
+- name: Pricing
+  link: /#pricing
+- name: Changelog
+  link: /changelog/
 - name: FAQs
   link: /#faqs
 - name: Contact
