@@ -1,0 +1,240 @@
+{%- assign g = site.data.grid -%}
+{%- assign g2 = site.data.grid.grid2 -%}
+<!DOCTYPE html>
+<html lang="{{ site.language | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/v2.css">
+  {%- if site.google_analytics -%}{%- include google-analytics.html -%}{%- endif -%}
+  {%- include head-scripts.html -%}
+</head>
+<body>
+{% if site.google_analytics %}{% include google_analytics_body.html %}{% endif %}
+
+<header class="nav">
+  <nav class="wrap nav-row" aria-label="Main">
+    <a href="/" class="brand"><img src="/assets/img/logo.png" alt="" width="28" height="28"><span>Grid</span></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#new">What's new</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="/changelog/">Changelog</a>
+      <a href="#download" class="btn btn-primary btn-sm">Download free</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero band-grey" id="top">
+  <div class="wrap hero-row">
+    <div class="hero-copy">
+      <p class="pill"><span class="dot"></span>Grid {{ g2.version }} · Works with macOS {{ g.macos.latest }}</p>
+      <h1>Snap any window into place with a swipe.</h1>
+      <p class="lead">Grid puts every window where you want it, using trackpad gestures, your Magic Mouse, keyboard shortcuts, dragging or the menu bar. Free to start.</p>
+      <div class="btn-row">
+        <a href="{{ g2.download_url }}" class="btn btn-primary btn-lg download-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download for Mac
+        </a>
+        <a href="{{ g.paddle.checkout_url }}" class="btn btn-outline btn-lg buy-button" data-product="{{ g.paddle.product }}">Buy Grid Pro · <span class="grid-price">${{ g2.pro_price }}</span></a>
+      </div>
+      <p class="fine">Free version included · One-time Pro upgrade, no subscription · {{ g2.minimum }} or later</p>
+    </div>
+
+    <div class="hero-pic" aria-hidden="true">
+      <div class="mac">
+        <div class="screen">
+          <div class="menubar"><b>Safari</b><span>File</span><span>Edit</span><span>View</span><i></i><span>9:41</span></div>
+          <div class="win w-left"><div class="tb"><s></s><s></s><s></s></div><div class="lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:84%"></u><em></em><u style="width:76%"></u></div></div>
+          <div class="win w-tr"><div class="tb"><s></s><s></s><s></s></div><div class="lines"><u style="width:60%"></u><u style="width:85%"></u><u style="width:72%"></u></div></div>
+          <div class="win w-br active"><div class="tb"><s></s><s></s><s></s></div><div class="lines"><u style="width:50%"></u><u style="width:80%"></u></div></div>
+          <div class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>Swipe down on the title bar</div>
+        </div>
+        <div class="stand"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap strip-grid">
+    <p><strong>Shown at an Apple Event</strong><br>Featured on October 18. <a href="https://youtu.be/exM1uajp--A?t=1618" target="_blank" rel="noopener">Watch the clip</a></p>
+    <p><strong>Every screen, any orientation</strong><br>Works across multiple displays.</p>
+    <p><strong>Private by design</strong><br>No data collected except to process payment.</p>
+    <p><strong>Install with Homebrew</strong><br><code>brew install grid</code></p>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap stack-48">
+    <div class="intro">
+      <h2>Five ways to snap. Use whichever is closest to your hand.</h2>
+    </div>
+    <div class="cards">
+      <article class="card" id="gestures">
+        <video autoplay loop muted playsinline preload="metadata"><source src="/assets/video/trackpad.mp4" type="video/mp4"></video>
+        <h3>Swipe on the title bar <span class="tag">Pro</span></h3>
+        <p>Swipe left, right, up or down on any window's title bar and it snaps there.</p>
+      </article>
+      <article class="card">
+        <video autoplay loop muted playsinline preload="metadata"><source src="/assets/video/magicmouse.mp4" type="video/mp4"></video>
+        <h3>Magic Mouse gestures <span class="tag">Pro</span></h3>
+        <p>The same swipes work on a Magic Mouse, so you never reach for the keyboard.</p>
+      </article>
+      <article class="card">
+        <video autoplay loop muted playsinline preload="metadata"><source src="/assets/video/keyboard.mp4" type="video/mp4"></video>
+        <h3>Keyboard shortcuts</h3>
+        <p>Halves, quarters, maximize and center on keys you choose. Thirds with Pro.</p>
+      </article>
+      <article class="card">
+        <video autoplay loop muted playsinline preload="metadata"><source src="/assets/video/dragging.mp4" type="video/mp4"></video>
+        <h3>Drag to an edge or corner</h3>
+        <p>Pull a window to the side of the screen and let go.</p>
+      </article>
+      <article class="card">
+        <video autoplay loop muted playsinline preload="metadata"><source src="/assets/video/menubar.mp4" type="video/mp4"></video>
+        <h3>From the menu bar</h3>
+        <p>Pick a spot for the front window from Grid's menu.</p>
+      </article>
+      <article class="card card-dark">
+        <h3>Start free.</h3>
+        <p>Snapping by keyboard, menu bar and dragging is free to keep. Go Pro for gestures and thirds.</p>
+        <a href="{{ g2.download_url }}" class="btn btn-white download-link">Download for Mac</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band-dark" id="new">
+  <div class="wrap stack-48">
+    <div class="intro">
+      <p class="eyebrow">New in Grid {{ g2.version }}</p>
+      <h2>Rebuilt for today's macOS.</h2>
+    </div>
+    <div class="new-grid">
+      <div class="new-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="9" rx="1.5"/><rect x="17" y="7" width="5" height="10" rx="1"/><path d="M6 17h5"/></svg>
+        <h3>Layouts for each display</h3>
+        <p>Save layouts for each screen, so your laptop and your monitor each keep their own arrangement.</p>
+      </div>
+      <div class="new-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M7 14h10" stroke-dasharray="2 2"/></svg>
+        <h3>Dock hides itself</h3>
+        <p>The Dock slides away when a window needs the room, and comes back when it doesn't. Built in from IntelliDock.</p>
+      </div>
+      <div class="new-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/></svg>
+        <h3>Free to start</h3>
+        <p>Halves, quarters and moving between displays are free, with no trial clock. Pro unlocks the rest.</p>
+      </div>
+      <div class="new-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+        <h3>Quiet updates</h3>
+        <p>New versions download in the background and install when you're ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-grey" id="pricing">
+  <div class="wrap-narrow stack-40">
+    <div class="intro center">
+      <h2>Free to use. ${{ g2.pro_price }} to unlock everything.</h2>
+      <p>No subscription. One Pro license covers up to {{ g.activations }} Macs.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Grid Free</h3>
+        <p class="amount">$0</p>
+        <ul class="ticks">
+          <li>Halves, quarters, maximize and center</li>
+          <li>Move windows between displays</li>
+          <li>By keyboard, menu bar or dragging</li>
+        </ul>
+        <a href="{{ g2.download_url }}" class="btn btn-outline btn-block download-link">Download free</a>
+      </div>
+      <div class="plan plan-pro">
+        <div class="plan-head"><h3>Grid Pro</h3><span class="badge">One-time</span></div>
+        <p class="amount"><span class="grid-price">${{ g2.pro_price }}</span></p>
+        <ul class="ticks">
+          <li>Everything in Free</li>
+          <li>Thirds</li>
+          <li>Trackpad and Magic Mouse gestures</li>
+          <li>Saved layouts for each display</li>
+          <li>Automatic Dock hiding</li>
+          <li>Use on up to {{ g.activations }} Macs</li>
+        </ul>
+        <a href="{{ g.paddle.checkout_url }}" class="btn btn-primary btn-block buy-button" data-product="{{ g.paddle.product }}">Buy Grid Pro</a>
+        <p class="fine center">Secure checkout by Paddle. Card, PayPal or Apple Pay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap stack-32">
+    <h2 class="h-sm">What people say</h2>
+    <div class="quotes">
+      <figure><blockquote>“Thank you for this great app, I really love it!”</blockquote><figcaption>Grid user, United States</figcaption></figure>
+      <figure><blockquote>“Love the application and I hope you will keep improving it!”</blockquote><figcaption>Grid user, Netherlands</figcaption></figure>
+      <figure><blockquote>“I just bought Grid app, it's awesome!”</blockquote><figcaption>Grid user, Mexico</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band-rule" id="faq">
+  <div class="wrap faq-row">
+    <div class="faq">
+      <h2 class="h-sm">Questions</h2>
+      <div><h3>How many Macs can I use one license on?</h3><p>Up to {{ g.activations }}.</p></div>
+      <div><h3>I bought Grid 1. Do I need to pay again?</h3><p>No. If you bought Grid 1, you already have Grid Pro.</p></div>
+      <div><h3>Why isn't Grid on the App Store?</h3><p>Apple requires App Store apps to be sandboxed, and a sandboxed app can't move or resize other apps' windows.</p></div>
+      <div><h3>Is paying outside the App Store safe?</h3><p>Checkout is handled by <a href="https://paddle.com" target="_blank" rel="noopener">Paddle</a>, with card, PayPal or Apple Pay.</p></div>
+      <div><h3>Which macOS versions are supported?</h3><p>Grid {{ g2.version }} runs on {{ g2.minimum }} and later, including {{ g.macos.latest }}. On older Macs, <a href="{{ g.download_url }}">Grid {{ g.version }}</a> still works back to {{ g.macos.minimum }}.</p></div>
+    </div>
+    <aside class="releases">
+      <h2 class="h-xs">Latest releases</h2>
+      <div><p><b>Grid {{ g2.version }}</b> <span>· {{ g2.release_date | date: "%B %-d, %Y" }}</span></p><p>Free version, layouts for each display, Dock hiding, new menu bar icon.</p></div>
+      {%- for release in site.data.releases limit: 2 %}
+      <div><p><b>Grid {{ release.version }}</b> <span>· {{ release.date | date: "%B %-d, %Y" }}</span></p>{{ release.notes | strip_html | truncatewords: 14 | prepend: '<p>' | append: '</p>' }}</div>
+      {%- endfor %}
+      <a href="/changelog/" class="more">Full changelog →</a>
+    </aside>
+  </div>
+</section>
+
+<section class="band band-accent" id="download">
+  <div class="wrap-narrow center stack-22">
+    <h2>Get your windows in order.</h2>
+    <div class="btn-row center">
+      <a href="{{ g2.download_url }}" class="btn btn-white btn-lg download-link">Download for Mac</a>
+      <a href="{{ g.paddle.checkout_url }}" class="btn btn-ghost btn-lg buy-button" data-product="{{ g.paddle.product }}">Buy Grid Pro · <span class="grid-price">${{ g2.pro_price }}</span></a>
+    </div>
+    <p>Also from us: <a href="https://mightymac.app/intellidock/">IntelliDock</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>© 2020–{{ site.time | date: "%Y" }} <a href="https://rumahtekno.id">PT Teknologi Bagi Semua</a></p>
+    <div class="foot-links"><a href="/changelog/">Changelog</a><a href="#faq">FAQ</a><a href="/contact/">Contact</a></div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.download-link').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.dataLayer) dataLayer.push({ event: 'download-button-click' }); });
+  });
+</script>
+{% include footer-scripts.html %}
+</body>
+</html>

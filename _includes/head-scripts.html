@@ -1,6 +1,13 @@
 {% if page.url == "/"  %}
+  {%- unless site.data.grid.grid2.launched %}
   <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+  {%- endunless %}
   {%- assign g = site.data.grid -%}
+  {%- if g.grid2.launched -%}
+    {%- assign seo_version = g.grid2.version -%}{%- assign seo_download = g.grid2.download_url -%}{%- assign seo_price = g.grid2.pro_price -%}
+  {%- else -%}
+    {%- assign seo_version = g.version -%}{%- assign seo_download = g.download_url -%}{%- assign seo_price = g.price -%}
+  {%- endif -%}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -8,10 +15,10 @@
     "name": "Grid",
     "operatingSystem": "macOS",
     "applicationCategory": "UtilitiesApplication",
-    "softwareVersion": "{{ g.version }}",
+    "softwareVersion": "{{ seo_version }}",
     "url": "https://macgrid.app/",
-    "downloadUrl": "https://macgrid.app{{ g.download_url }}",
-    "offers": { "@type": "Offer", "price": "{{ g.price }}", "priceCurrency": "{{ g.currency }}" }
+    "downloadUrl": "https://macgrid.app{{ seo_download }}",
+    "offers": { "@type": "Offer", "price": "{{ seo_price }}", "priceCurrency": "{{ g.currency }}" }
   }
   </script>
 {% endif %}
