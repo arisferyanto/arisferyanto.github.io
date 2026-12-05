@@ -37,8 +37,8 @@
   <div class="wrap hero-row">
     <div class="hero-copy">
       <p class="pill"><span class="dot"></span>Grid {{ g2.version }} · Works with macOS {{ g.macos.latest }}</p>
-      <h1>Snap any window into place with a swipe.</h1>
-      <p class="lead">Grid puts every window where you want it, using trackpad gestures, your Magic Mouse, keyboard shortcuts, dragging or the menu bar. Free to start.</p>
+      <h1>Flick a window. It snaps into place.</h1>
+      <p class="lead">Put the pointer on a window's title bar and swipe with two fingers. Grid sends it to a half, a corner, a third or full screen. Keyboard shortcuts, dragging and the menu bar work too. Free to start.</p>
       <div class="btn-row">
         <a href="{{ g2.download_url }}" class="btn btn-primary btn-lg download-link">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -49,16 +49,22 @@
       <p class="fine">Free version included · One-time Pro upgrade, no subscription · {{ g2.minimum }} or later</p>
     </div>
 
-    <div class="hero-pic" aria-hidden="true">
-      <div class="mac">
+    <div class="hero-pic">
+      <div class="mac" aria-hidden="true">
         <div class="screen">
           <div class="menubar"><b>Safari</b><span>File</span><span>Edit</span><span>View</span><i></i><span>9:41</span></div>
-          <div class="win w-left"><div class="tb"><s></s><s></s><s></s></div><div class="lines"><u style="width:70%"></u><u style="width:90%"></u><u style="width:84%"></u><em></em><u style="width:76%"></u></div></div>
-          <div class="win w-tr"><div class="tb"><s></s><s></s><s></s></div><div class="lines"><u style="width:60%"></u><u style="width:85%"></u><u style="width:72%"></u></div></div>
-          <div class="win w-br active"><div class="tb"><s></s><s></s><s></s></div><div class="lines"><u style="width:50%"></u><u style="width:80%"></u></div></div>
-          <div class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>Swipe right, then down</div>
+          <div class="win w-back"><div class="tb"><s></s><s></s><s></s></div><div class="lines"><u style="width:60%"></u><u style="width:85%"></u><u style="width:72%"></u></div></div>
+          <div class="win demo-win active"><div class="tb tb-accent"><s></s><s></s><s></s></div><div class="lines"><u style="width:70%"></u><u style="width:90%"></u><em></em><u style="width:76%"></u></div></div>
         </div>
         <div class="stand"></div>
+      </div>
+      <div class="demo-caption">
+        <div class="pad" aria-hidden="true"><div class="fingers"><span></span><span></span></div></div>
+        <div class="captions">
+          <p class="cap cap-1">Flick left: <b>left half</b></p>
+          <p class="cap cap-2">Flick up: <b>full screen</b></p>
+          <p class="cap cap-3">Right, then up: <b>top-right corner</b></p>
+        </div>
       </div>
     </div>
   </div>
@@ -70,6 +76,36 @@
     <p><strong>Every screen, any orientation</strong><br>Works across multiple displays.</p>
     <p><strong>Private by design</strong><br>No data collected except to process payment.</p>
     <p><strong>Install with Homebrew</strong><br><code>brew install grid</code></p>
+  </div>
+</section>
+
+<section class="band try" id="try">
+  <div class="wrap try-row">
+    <div class="try-copy">
+      <h2>Try it right here.</h2>
+      <p>Put your pointer on the blue title bar and swipe with two fingers on your trackpad or Magic Mouse. The window snaps the way it would with Grid on your Mac.</p>
+      <p class="fine">No trackpad? Tap a result instead.</p>
+      <div class="chips" role="group" aria-label="Snap the demo window">
+        <button type="button" class="chip" data-rect="left">Left half</button>
+        <button type="button" class="chip" data-rect="right">Right half</button>
+        <button type="button" class="chip" data-rect="max">Full screen</button>
+        <button type="button" class="chip" data-rect="bottom">Bottom half</button>
+        <button type="button" class="chip" data-rect="tl">Top-left corner</button>
+        <button type="button" class="chip" data-rect="br">Bottom-right corner</button>
+        <button type="button" class="chip" data-rect="third">Left third</button>
+      </div>
+      <p class="fine">With Grid: swipe left or right for a half, up for full screen, down for the bottom half. Swipe again another way to reach a corner. Hold Shift for thirds, or Control to move to another display.</p>
+    </div>
+    <div class="try-stage">
+      <div class="try-screen">
+        <div class="try-win" id="try-win">
+          <div class="try-inner">
+            <div class="try-bar" id="try-bar"><s></s><s></s><s></s><span>Swipe here</span></div>
+            <p class="try-label" id="try-label" aria-live="polite">Your window</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -230,6 +266,7 @@
   </div>
 </footer>
 
+<script src="/assets/js/try-grid.js" defer></script>
 <script>
   document.querySelectorAll('.download-link').forEach(function (a) {
     a.addEventListener('click', function () { if (window.dataLayer) dataLayer.push({ event: 'download-button-click' }); });
