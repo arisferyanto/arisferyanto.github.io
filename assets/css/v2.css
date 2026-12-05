@@ -189,7 +189,78 @@ code { background: var(--grey); padding: 2px 6px; border-radius: 4px; font-size:
 /* Feature cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px; }
 .card { background: var(--grey); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
-.card video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: #dfe4ec; margin-bottom: 4px; }
+/* Feature card demos: small animated screens, each with the Dock that hides only when a window needs its space */
+.mini { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: linear-gradient(160deg, #7f9fd0, #5f7fb3); margin-bottom: 4px; --t: 8s; }
+.mini-bar { position: absolute; inset: 0 0 auto; height: 7%; background: rgba(255,255,255,0.75); display: flex; align-items: center; justify-content: space-between; padding: 0 3%; }
+.mini-bar b { width: 18%; height: 40%; border-radius: 2px; background: rgba(15,23,32,0.25); }
+.mini-icon { width: 4.5%; height: 55%; border: 1.5px solid #1c2433; border-radius: 2px; box-sizing: border-box; }
+.mini-win { position: absolute; left: 30%; top: 26%; width: 40%; height: 44%; padding: 1%; box-sizing: border-box; animation: var(--t) ease-in-out infinite; }
+.mini-win::before { content: ""; position: absolute; inset: 1%; background: #fff; border-radius: 6px; box-shadow: 0 0 0 2px var(--accent), 0 8px 18px rgba(0,0,0,0.25); }
+.mini-tb { position: relative; height: 16px; display: flex; gap: 4px; align-items: center; padding: 0 8px; background: var(--accent-soft); border-radius: 6px 6px 0 0; }
+.mini-tb s { width: 6px; height: 6px; border-radius: 3px; background: #ff5f57; }
+.mini-tb s:nth-child(2) { background: #febc2e; } .mini-tb s:nth-child(3) { background: #28c840; }
+.mini-dock { position: absolute; left: 50%; bottom: 3%; width: 44%; height: 10%; transform: translateX(-50%); display: flex; gap: 5%; justify-content: center; align-items: center; background: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.6); border-radius: 8px; animation: var(--t) ease-in-out infinite; }
+.mini-dock i { width: 11%; aspect-ratio: 1; border-radius: 22%; background: #3d8bfd; }
+.mini-dock i:nth-child(2) { background: #f59f00; } .mini-dock i:nth-child(3) { background: #37b24d; } .mini-dock i:nth-child(4) { background: #e64980; } .mini-dock i:nth-child(5) { background: #7048e8; }
+
+/* 1. Trackpad: swipe right, right half, Dock hides */
+.m-pad { position: absolute; left: 4%; top: 12%; width: 18%; height: 18%; background: rgba(255,255,255,0.85); border-radius: 8px; display: flex; gap: 8%; align-items: center; justify-content: center; }
+.m-pad span, .m-mouse span { width: 12%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); animation: var(--t) ease-in-out infinite; }
+.m-pad span { width: 14%; animation-name: m-fingers-right; }
+.mini-trackpad .mini-win { animation-name: m-win-right; }
+.mini-trackpad .mini-dock, .mini-mouse .mini-dock { animation-name: m-dock-a; }
+@keyframes m-fingers-right { 0%, 10% { transform: translateX(-120%); opacity: 0; } 12% { opacity: 1; transform: translateX(-120%); } 20% { transform: translateX(120%); opacity: 1; } 24%, 100% { opacity: 0; transform: translateX(120%); } }
+@keyframes m-win-right { 0%, 14% { left: 30%; top: 26%; width: 40%; height: 44%; } 22%, 62% { left: 50.5%; top: 8.5%; width: 49%; height: 91%; } 72%, 100% { left: 30%; top: 26%; width: 40%; height: 44%; } }
+@keyframes m-dock-a { 0%, 14% { transform: translate(-50%, 0); opacity: 1; } 18%, 64% { transform: translate(-50%, 150%); opacity: 0; } 70%, 100% { transform: translate(-50%, 0); opacity: 1; } }
+
+/* 2. Magic Mouse: swipe up, full screen, Dock hides */
+.m-mouse { position: absolute; left: 6%; top: 12%; width: 9%; height: 24%; background: rgba(255,255,255,0.9); border-radius: 40% / 30%; display: flex; justify-content: center; align-items: center; }
+.m-mouse span { width: 34%; animation-name: m-finger-up; }
+.mini-mouse .mini-win { animation-name: m-win-max; }
+@keyframes m-finger-up { 0%, 10% { transform: translateY(80%); opacity: 0; } 12% { opacity: 1; transform: translateY(80%); } 20% { transform: translateY(-80%); opacity: 1; } 24%, 100% { opacity: 0; transform: translateY(-80%); } }
+@keyframes m-win-max { 0%, 14% { left: 30%; top: 26%; width: 40%; height: 44%; } 22%, 62% { left: 0.5%; top: 8.5%; width: 99%; height: 91%; } 72%, 100% { left: 30%; top: 26%; width: 40%; height: 44%; } }
+
+/* 3. Keyboard: control-option-left, then control-option-I */
+.m-kbd { position: absolute; left: 4%; top: 12%; display: flex; gap: 6px; opacity: 0; animation: var(--t) ease-in-out infinite; }
+.m-kbd kbd { min-width: 26px; height: 26px; padding: 0 6px; box-sizing: border-box; display: grid; place-items: center; background: #fff; border-radius: 6px; box-shadow: 0 2px 0 #b9c2cf; font: 600 14px Inter, system-ui, sans-serif; color: var(--ink); }
+.m-kbd.k1 { animation-name: m-k1; } .m-kbd.k2 { animation-name: m-k2; }
+@keyframes m-k1 { 0%, 6% { opacity: 0; } 9%, 22% { opacity: 1; } 26%, 100% { opacity: 0; } }
+@keyframes m-k2 { 0%, 46% { opacity: 0; } 49%, 62% { opacity: 1; } 66%, 100% { opacity: 0; } }
+.mini-keys .mini-win { animation-name: m-win-keys; }
+.mini-keys .mini-dock { animation-name: m-dock-keys; }
+@keyframes m-win-keys { 0%, 12% { left: 30%; top: 26%; width: 40%; height: 44%; } 17%, 48% { left: 0.5%; top: 8.5%; width: 49%; height: 91%; } 53%, 82% { left: 50.5%; top: 8.5%; width: 49%; height: 45%; } 90%, 100% { left: 30%; top: 26%; width: 40%; height: 44%; } }
+@keyframes m-dock-keys { 0%, 12% { transform: translate(-50%, 0); opacity: 1; } 15%, 49% { transform: translate(-50%, 150%); opacity: 0; } 54%, 100% { transform: translate(-50%, 0); opacity: 1; } }
+
+/* 4. Dragging: drag to the left edge, preview, release to the left half */
+.m-edge, .m-cursor, .m-kbd, .m-menu, .m-pad, .m-mouse { z-index: 2; }
+.m-pad, .m-mouse { animation: m-overlay var(--t) ease-in-out infinite; }
+@keyframes m-overlay { 0%, 22% { opacity: 1; } 26%, 68% { opacity: 0; } 74%, 100% { opacity: 1; } }
+.m-edge { position: absolute; left: 0.5%; top: 8.5%; width: 49%; height: 91%; border-radius: 6px; background: rgba(10,108,255,0.25); border: 2px solid rgba(255,255,255,0.8); box-sizing: border-box; opacity: 0; animation: m-edge var(--t) ease-in-out infinite; }
+.m-cursor { position: absolute; left: 50%; top: 29%; width: 4%; height: auto; animation: m-cursor var(--t) ease-in-out infinite; }
+.mini-drag .mini-win { animation-name: m-win-drag; }
+.mini-drag .mini-dock { animation-name: m-dock-drag; }
+@keyframes m-cursor { 0%, 8% { left: 50%; top: 29%; } 30%, 40% { left: 1%; top: 40%; } 48%, 76% { left: 20%; top: 50%; } 90%, 100% { left: 50%; top: 29%; } }
+@keyframes m-win-drag { 0%, 8% { left: 30%; top: 26%; width: 40%; height: 44%; } 30%, 40% { left: -19%; top: 37%; width: 40%; height: 44%; } 44%, 76% { left: 0.5%; top: 8.5%; width: 49%; height: 91%; } 88%, 100% { left: 30%; top: 26%; width: 40%; height: 44%; } }
+@keyframes m-edge { 0%, 26% { opacity: 0; } 30%, 40% { opacity: 1; } 43%, 100% { opacity: 0; } }
+@keyframes m-dock-drag { 0%, 39% { transform: translate(-50%, 0); opacity: 1; } 42%, 78% { transform: translate(-50%, 150%); opacity: 0; } 84%, 100% { transform: translate(-50%, 0); opacity: 1; } }
+
+/* 5. Menu bar: Top Right from Grid's menu; the window leaves the Dock clear, so it stays */
+.m-menu { position: absolute; right: 2%; top: 7%; margin: 0; padding: 4px; list-style: none; width: 34%; background: rgba(255,255,255,0.96); border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); font: 500 11px/1.5 Inter, system-ui, sans-serif; color: var(--ink); opacity: 0; transform-origin: top right; animation: m-menu var(--t) ease-in-out infinite; }
+.m-menu li { padding: 1px 8px; border-radius: 4px; }
+.m-menu .pick { animation: m-pick var(--t) ease-in-out infinite; }
+.mini-menu .mini-icon { animation: m-icon var(--t) ease-in-out infinite; }
+.mini-menu .mini-win { animation-name: m-win-menu; }
+.mini-menu .mini-dock { animation: none; }
+@keyframes m-menu { 0%, 8% { opacity: 0; transform: scale(.96); } 11%, 38% { opacity: 1; transform: scale(1); } 42%, 100% { opacity: 0; transform: scale(.96); } }
+@keyframes m-pick { 0%, 24% { background: transparent; color: var(--ink); } 27%, 40% { background: var(--accent); color: #fff; } 42%, 100% { background: transparent; color: var(--ink); } }
+@keyframes m-icon { 0%, 6% { background: transparent; } 8%, 40% { background: rgba(10,108,255,0.35); } 42%, 100% { background: transparent; } }
+@keyframes m-win-menu { 0%, 38% { left: 30%; top: 26%; width: 40%; height: 44%; } 46%, 80% { left: 50.5%; top: 8.5%; width: 49%; height: 45%; } 90%, 100% { left: 30%; top: 26%; width: 40%; height: 44%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mini *, .mini *::before { animation: none !important; }
+  .m-pad span, .m-mouse span { opacity: 1; }
+  .m-kbd.k1 { opacity: 1; }
+}
 .card h3 { font-size: 22px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .card p { color: var(--ink-2); font-size: 16px; }
 .card-dark { background: var(--night); color: #fff; justify-content: flex-end; }
