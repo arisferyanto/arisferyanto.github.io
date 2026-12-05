@@ -1,0 +1,30 @@
+{%- assign g = site.data.grid -%}
+<span id="download"></span>
+<section class="hero is-medium" id="pricing">
+  <div class="hero-body">
+    <div class="container has-text-centered">
+      <h2 class="title">Simple pricing.</h2>
+      <p class="subtitle">Try everything free for {{ g.trial_days }} days. Buy once, keep it.</p>
+      <div class="columns is-centered mt-5">
+        <div class="column is-5">
+          <div class="box pricing-card">
+            <p class="is-size-5 has-text-weight-semibold">Grid license</p>
+            <p class="pricing-amount my-3"><span class="grid-price">${{ g.price }}</span></p>
+            <p class="has-text-grey mb-4">one-time payment</p>
+            <ul class="pricing-list has-text-left mb-5">
+              <li><span class="icon has-text-primary"><i class="fas fa-check"></i></span> Every feature: gestures, shortcuts, dragging and menu bar</li>
+              <li><span class="icon has-text-primary"><i class="fas fa-check"></i></span> Use it on up to {{ g.activations }} Macs</li>
+              <li><span class="icon has-text-primary"><i class="fas fa-check"></i></span> Works with macOS {{ g.macos.tested }}</li>
+              <li><span class="icon has-text-primary"><i class="fas fa-check"></i></span> Secure checkout by Paddle: card, PayPal and Apple Pay</li>
+            </ul>
+            <a href="{{ g.paddle.checkout_url }}" class="button is-primary is-medium is-fullwidth buy-button" data-product="{{ g.paddle.product }}">
+              <span class="icon"><i class="fas fa-shopping-cart"></i></span>
+              <span>Buy Grid</span>
+            </a>
+            <a href="{{ g.download_url }}" class="button is-text is-fullwidth mt-2" onclick="window.dataLayer && dataLayer.push({'event': 'download-button-click'});">or start the free trial</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

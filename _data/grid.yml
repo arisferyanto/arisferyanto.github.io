@@ -1,0 +1,19 @@
+# One place for the facts that appear on several pages.
+# Change the price here and every page (and the structured data for search) follows.
+version: "1.4"
+download_url: /download/Grid-1.4.dmg
+price: "3.95"            # USD, one-time. Shown until Paddle returns the visitor's local price.
+currency: USD
+activations: 3
+trial_days: 7
+paddle:
+  vendor: 122455
+  product: 634327
+  checkout_url: https://buy.paddle.com/product/634327   # used when the Paddle script can't load
+macos:
+  latest: "Tahoe"                         # headline badge
+  tested: "Sonoma, Sequoia and Tahoe"     # tested-on line
+  minimum: "OS X 10.10 Yosemite"
+  checked: "December 2026"
+# Grid 2 sections stay hidden until this is true.
+grid2_announced: false

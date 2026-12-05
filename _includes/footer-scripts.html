@@ -1,0 +1,26 @@
+{%- assign g = site.data.grid -%}
+<script src="https://cdn.paddle.com/paddle/paddle.js"></script>
+<script>
+  (function () {
+    if (!window.Paddle) return; // Buttons fall back to the hosted checkout link.
+    Paddle.Setup({ vendor: {{ g.paddle.vendor }} });
+
+    // Open the checkout overlay instead of leaving the page.
+    document.querySelectorAll('.buy-button').forEach(function (button) {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        if (window.dataLayer) dataLayer.push({ event: 'buy-button-click' });
+        Paddle.Checkout.open({ product: Number(button.dataset.product) });
+      });
+    });
+
+    // Show the visitor's local price (with tax) when Paddle knows it.
+    if (Paddle.Product && Paddle.Product.Prices) {
+      Paddle.Product.Prices({{ g.paddle.product }}, function (prices) {
+        var price = prices && prices.price && prices.price.gross;
+        if (!price) return;
+        document.querySelectorAll('.grid-price').forEach(function (el) { el.textContent = price; });
+      });
+    }
+  })();
+</script>

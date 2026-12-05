@@ -1,0 +1,33 @@
+{%- comment -%}
+  Grid 2 section. Hidden until _data/grid.yml has grid2_announced: true.
+  Edit the copy below once the Grid 2 feature set is final.
+{%- endcomment -%}
+{% if site.data.grid.grid2_announced %}
+<section class="hero is-medium is-light" id="grid-2">
+  <div class="hero-body">
+    <div class="container has-text-centered">
+      <span class="tag is-primary is-medium mb-4">New</span>
+      <h2 class="title">Grid 2 is here.</h2>
+      <p class="subtitle">Rebuilt for today's macOS.</p>
+      <div class="columns is-multiline mt-5 has-text-left">
+        <div class="column is-6">
+          <p class="has-text-weight-bold"><span class="icon has-text-primary"><i class="fas fa-desktop"></i></span> Layouts per display</p>
+          <p>Each screen remembers its own layouts, so your laptop and your external monitor can work differently.</p>
+        </div>
+        <div class="column is-6">
+          <p class="has-text-weight-bold"><span class="icon has-text-primary"><i class="fas fa-eye-slash"></i></span> Smart Dock hiding</p>
+          <p>The Dock gets out of the way when a window needs the space, and comes back when it doesn't.</p>
+        </div>
+        <div class="column is-6">
+          <p class="has-text-weight-bold"><span class="icon has-text-primary"><i class="fas fa-gift"></i></span> Free to start</p>
+          <p>The basics are free. Buy a license to unlock everything.</p>
+        </div>
+        <div class="column is-6">
+          <p class="has-text-weight-bold"><span class="icon has-text-primary"><i class="fas fa-sync"></i></span> Faster, safer updates</p>
+          <p>Updates install in the background with the latest Sparkle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

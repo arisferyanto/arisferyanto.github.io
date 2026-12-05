@@ -1,0 +1,44 @@
+# Newest first. `notes` is HTML. Shown on /changelog/.
+# Sparkle's appcast.xml is still the source the app reads; add new releases there too.
+- version: "1.4"
+  date: 2021-03-28
+  notes: |
+    <ul>
+      <li>Cancel gesture when idle for more than 1.5 seconds.</li>
+      <li>New app icon.</li>
+    </ul>
+- version: "1.3"
+  date: 2021-01-11
+  notes: |
+    <ul><li>Restore a window's size when unsnapped.</li></ul>
+- version: "1.2"
+  date: 2020-12-23
+  notes: |
+    <ul>
+      <li>Added option in preferences to disable gestures.</li>
+      <li>Fixed multiple-monitor issue when "Displays have separate Spaces" is turned off.</li>
+    </ul>
+- version: "1.1.4"
+  date: 2020-11-24
+  notes: |
+    <ul><li>Fixed moving a window to the previous display with Ctrl + swipe left.</li></ul>
+- version: "1.1.3"
+  date: 2020-11-21
+  notes: |
+    <ul><li>Fixed an issue where Grid quit unexpectedly on some Macs.</li></ul>
+- version: "1.1.2"
+  date: 2020-11-04
+  notes: |
+    <ul><li>Fixed inverted gestures when scrolling direction is not natural.</li></ul>
+- version: "1.1.1"
+  date: 2020-11-02
+  notes: |
+    <p>Bug fixes and improvements.</p>
+- version: "1.1"
+  date: 2020-10-29
+  notes: |
+    <p><strong>New: swipe gestures.</strong> Swipe on a window's title bar to move and resize it. <a href="/#gestures">See how it works</a>.</p>
+- version: "1.0.6"
+  date: 2020-10-22
+- version: "1.0.5"
+  date: 2020-10-22

@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{%- comment -%}
+  Comparison page. Front matter: competitor, rows (list of {feature, grid, other}), plus Markdown/HTML body.
+  Values: true, false, or a short string.
+{%- endcomment -%}
+{{ content }}
+<div class="table-container my-6">
+  <table class="table is-fullwidth is-striped compare-table">
+    <thead><tr><th></th><th>Grid</th><th>{{ page.competitor }}</th></tr></thead>
+    <tbody>
+      {% for row in page.rows %}
+      <tr>
+        <td>{{ row.feature }}</td>
+        {% for v in (1..2) %}{% if v == 1 %}{% assign val = row.grid %}{% else %}{% assign val = row.other %}{% endif %}
+        <td>{% if val == true %}<span class="icon has-text-success"><i class="fas fa-check"></i></span>{% elsif val == false %}<span class="icon has-text-grey-light"><i class="fas fa-minus"></i></span>{% else %}{{ val }}{% endif %}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="has-text-centered my-6">
+  {% include buy-buttons.html %}
+</div>
