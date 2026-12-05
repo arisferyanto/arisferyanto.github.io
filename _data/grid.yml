@@ -20,9 +20,9 @@ macos:
 # On launch day: build and upload the DMG, add it to appcast.xml, set the Paddle
 # product's price to pro_price in Paddle, fill in release_date, then set launched: true.
 grid2:
-  launched: false
+  launched: true
   version: "2.0"
-  release_date: 2026-12-31          # placeholder until the real date is known
+  release_date: 2026-12-05
   download_url: /download/Grid-2.0.dmg
   pro_price: "12.99"                # USD, one-time
   minimum: "macOS 13 Ventura"
