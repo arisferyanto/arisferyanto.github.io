@@ -129,15 +129,33 @@ h2 { font-size: clamp(30px, 4vw, 40px); line-height: 1.1; font-weight: 700; }
   86% { transform: translate(30px, -22px); opacity: 1; }
   89%, 100% { opacity: 0; transform: translate(30px, -22px); }
 }
-.captions { position: relative; flex-grow: 1; height: 56px; }
-.cap { position: absolute; inset: 0; display: flex; align-items: center; font-size: 18px; color: var(--ink-2); opacity: 0; }
+.captions { position: relative; flex-grow: 1; height: 64px; }
+.cap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; font-size: 18px; color: var(--ink-2); opacity: 0; }
+.cap small { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--accent-dark); font-weight: 500; }
+.cap small::before { content: ""; width: 22px; height: 8px; border-radius: 3px; border: 2px solid currentColor; border-top-width: 1px; flex-shrink: 0; }
+
+/* Dock in the hero demo: hidden while the window reaches down to it (left half, full screen),
+   back when the window leaves it clear (top-right corner), like Grid's Dock auto-hide. */
+.demo-dock { position: absolute; left: 50%; bottom: 3%; width: 46%; height: 8%; transform: translate(-50%, 0); display: flex; gap: 4%; justify-content: center; align-items: center; padding: 0 3%; box-sizing: border-box; background: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.6); border-radius: 10px; backdrop-filter: blur(6px); animation: demo-dock 12s ease-in-out infinite; }
+.demo-dock i { width: 9%; aspect-ratio: 1; border-radius: 22%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.demo-dock i:nth-child(1) { background: #3d8bfd; } .demo-dock i:nth-child(2) { background: #f59f00; } .demo-dock i:nth-child(3) { background: #37b24d; }
+.demo-dock i:nth-child(4) { background: #e64980; } .demo-dock i:nth-child(5) { background: #7048e8; } .demo-dock i:nth-child(6) { background: #868e96; }
+@keyframes demo-dock {
+  0%, 5% { transform: translate(-50%, 0); opacity: 1; }
+  8%, 33% { transform: translate(-50%, 160%); opacity: 0; }
+  36%, 42% { transform: translate(-50%, 0); opacity: 1; }
+  44%, 66% { transform: translate(-50%, 160%); opacity: 0; }
+  69%, 75% { transform: translate(-50%, 0); opacity: 1; }
+  78%, 85% { transform: translate(-50%, 160%); opacity: 0; }
+  88%, 100% { transform: translate(-50%, 0); opacity: 1; }
+}
 .cap b { font-family: var(--display); color: var(--ink); margin-left: 6px; font-size: 22px; }
 .cap-1 { animation: cap1 12s infinite; } .cap-2 { animation: cap2 12s infinite; } .cap-3 { animation: cap3 12s infinite; }
 @keyframes cap1 { 0%, 4% { opacity: 0; } 8%, 32% { opacity: 1; } 36%, 100% { opacity: 0; } }
 @keyframes cap2 { 0%, 38% { opacity: 0; } 42%, 65% { opacity: 1; } 69%, 100% { opacity: 0; } }
 @keyframes cap3 { 0%, 71% { opacity: 0; } 75%, 96% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .demo-win, .fingers, .cap-1, .cap-2, .cap-3 { animation: none; }
+  .demo-win, .demo-dock, .fingers, .cap-1, .cap-2, .cap-3 { animation: none; }
   .demo-win { left: 50.5%; top: 8%; width: 48.5%; height: 44%; }
   .cap-3 { opacity: 1; }
   html { scroll-behavior: auto; }

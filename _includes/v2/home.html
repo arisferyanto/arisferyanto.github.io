@@ -38,7 +38,7 @@
     <div class="hero-copy">
       <p class="pill"><span class="dot"></span>Grid {{ g2.version }} · Works with macOS {{ g.macos.latest }}</p>
       <h1>Flick a window. It snaps into place.</h1>
-      <p class="lead">Put the pointer on a window's title bar and swipe with two fingers. Grid sends it to a half, a corner, a third or full screen. Keyboard shortcuts, dragging and the menu bar work too. Free to start.</p>
+      <p class="lead">Put the pointer on a window's title bar and swipe with two fingers. Grid sends it to a half, a corner, a third or full screen, and slides the Dock out of the way whenever a window needs the room. Keyboard shortcuts, dragging and the menu bar work too. Free to start.</p>
       <div class="btn-row">
         <a href="{{ g2.download_url }}" class="btn btn-primary btn-lg download-link">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -55,15 +55,16 @@
           <div class="menubar"><b>Safari</b><span>File</span><span>Edit</span><span>View</span><i></i><span>9:41</span></div>
           <div class="win w-back"><div class="tb"><s></s><s></s><s></s></div><div class="lines"><u style="width:60%"></u><u style="width:85%"></u><u style="width:72%"></u></div></div>
           <div class="win demo-win active"><div class="tb tb-accent"><s></s><s></s><s></s></div><div class="lines"><u style="width:70%"></u><u style="width:90%"></u><em></em><u style="width:76%"></u></div></div>
+          <div class="demo-dock"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="stand"></div>
       </div>
       <div class="demo-caption">
         <div class="pad" aria-hidden="true"><div class="fingers"><span></span><span></span></div></div>
         <div class="captions">
-          <p class="cap cap-1">Flick left: <b>left half</b></p>
-          <p class="cap cap-2">Flick up: <b>full screen</b></p>
-          <p class="cap cap-3">Right, then up: <b>top-right corner</b></p>
+          <p class="cap cap-1"><span>Flick left: <b>left half</b></span><small>The Dock slides away to make room</small></p>
+          <p class="cap cap-2"><span>Flick up: <b>full screen</b></span><small>The Dock stays out of the way</small></p>
+          <p class="cap cap-3"><span>Right, then up: <b>top-right corner</b></span><small>Room to spare, so the Dock comes back</small></p>
         </div>
       </div>
     </div>
