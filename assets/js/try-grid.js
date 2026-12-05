@@ -1,7 +1,9 @@
 // "Try it right here" demo on the Grid 2 home page.
-// Mirrors Grid's title-bar gestures (Grid/GestureController.swift):
-// the first swipe picks left/right half, full screen (up) or bottom half (down);
-// further swipes in the gesture set the other axis, which reaches the corners.
+// Mirrors Grid's title-bar gestures (Grid/GestureController.swift), on a landscape screen:
+// - The first swipe picks the left/right half, full screen (up) or the bottom half (down).
+// - Further swipes in the same gesture set the other axis, which reaches the corners.
+// - With Shift, a left/right swipe starts at the first/last third, and further swipes
+//   (in any direction) step through the thirds and two-thirds, as Grid does.
 (function () {
   var win = document.getElementById('try-win');
   var bar = document.getElementById('try-bar');
@@ -9,6 +11,7 @@
   var screen = win && win.parentElement;
   if (!win || !bar || !label || !screen) return;
 
+  var T = 100 / 3;
   var RECTS = {
     left: { l: 0, t: 0, w: 50, h: 100, name: 'Left half' },
     right: { l: 50, t: 0, w: 50, h: 100, name: 'Right half' },
@@ -19,9 +22,26 @@
     tr: { l: 50, t: 0, w: 50, h: 50, name: 'Top-right corner' },
     bl: { l: 0, t: 50, w: 50, h: 50, name: 'Bottom-left corner' },
     br: { l: 50, t: 50, w: 50, h: 50, name: 'Bottom-right corner' },
-    third: { l: 0, t: 0, w: 100 / 3, h: 100, name: 'Left third' }
+    third: { l: 0, t: 0, w: T, h: 100, name: 'Left third' },
+    firstTwo: { l: 0, t: 0, w: 2 * T, h: 100, name: 'Left two thirds' },
+    center: { l: T, t: 0, w: T, h: 100, name: 'Center third' },
+    lastTwo: { l: T, t: 0, w: 2 * T, h: 100, name: 'Right two thirds' },
+    lastThird: { l: 2 * T, t: 0, w: T, h: 100, name: 'Right third' }
   };
+  // Grid's Shift order, moving toward the left (or up). Toward the right (or down) is the reverse.
+  var THIRDS_TOWARD_LEFT = ['lastThird', 'lastTwo', 'center', 'firstTwo', 'third'];
+
   var current = { l: 25, t: 15, w: 50, h: 65 };
+
+  function same(a, b) {
+    return Math.abs(a.l - b.l) < 0.5 && Math.abs(a.t - b.t) < 0.5 && Math.abs(a.w - b.w) < 0.5 && Math.abs(a.h - b.h) < 0.5;
+  }
+
+  function keyOf(rect) {
+    var found = null;
+    Object.keys(RECTS).forEach(function (k) { if (!found && same(RECTS[k], rect)) found = k; });
+    return found;
+  }
 
   function show(rect) {
     current = rect;
@@ -29,17 +49,19 @@
     win.style.top = rect.t + '%';
     win.style.width = rect.w + '%';
     win.style.height = rect.h + '%';
-    var match = null;
-    Object.keys(RECTS).forEach(function (k) {
-      var r = RECTS[k];
-      if (r.l === rect.l && r.t === rect.t && r.w === rect.w && r.h === rect.h) match = r;
-    });
-    label.textContent = match ? match.name : 'Snapped';
+    var key = keyOf(rect);
+    label.textContent = key ? RECTS[key].name : 'Snapped';
   }
 
   document.querySelectorAll('.chip[data-rect]').forEach(function (button) {
     button.addEventListener('click', function () { show(RECTS[button.dataset.rect]); });
   });
+
+  function stepThirds(towardLeft) {
+    var order = towardLeft ? THIRDS_TOWARD_LEFT : THIRDS_TOWARD_LEFT.slice().reverse();
+    var i = order.indexOf(keyOf(current));
+    if (i >= 0 && i < order.length - 1) show(RECTS[order[i + 1]]);
+  }
 
   // Trackpad and Magic Mouse swipes arrive as wheel events.
   var acc = { x: 0, y: 0 };
@@ -65,10 +87,17 @@
     var dir = horizontal ? (acc.x > 0 ? 'left' : 'right') : (acc.y > 0 ? 'up' : 'down');
     acc = { x: 0, y: 0 };
     lastFire = now;
+    var shift = event.shiftKey;
 
     if (!active) {
       active = true;
-      show({ left: RECTS.left, right: RECTS.right, up: RECTS.max, down: RECTS.bottom }[dir]);
+      if (shift && (dir === 'left' || dir === 'right')) {
+        show(dir === 'left' ? RECTS.third : RECTS.lastThird);
+      } else {
+        show({ left: RECTS.left, right: RECTS.right, up: RECTS.max, down: RECTS.bottom }[dir]);
+      }
+    } else if (shift) {
+      stepThirds(dir === 'left' || dir === 'up');
     } else if (dir === 'left' || dir === 'right') {
       show({ l: dir === 'left' ? 0 : 50, t: current.t, w: 50, h: current.h });
     } else {
