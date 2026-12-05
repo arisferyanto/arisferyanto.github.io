@@ -1,37 +1,6 @@
 {%- assign g = site.data.grid -%}
 {%- assign g2 = site.data.grid.grid2 -%}
-<!DOCTYPE html>
-<html lang="{{ site.language | default: 'en' }}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% seo %}
-  <link rel="icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/v2.css">
-  {%- if site.google_analytics -%}{%- include google-analytics.html -%}{%- endif -%}
-  {%- include head-scripts.html -%}
-</head>
-<body>
-{% if site.google_analytics %}{% include google_analytics_body.html %}{% endif %}
-
-<header class="nav">
-  <nav class="wrap nav-row" aria-label="Main">
-    <a href="/" class="brand"><img src="/assets/img/logo.png" alt="" width="28" height="28"><span>Grid</span></a>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#new">What's new</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="/changelog/">Changelog</a>
-      <a href="#download" class="btn btn-primary btn-sm">Download free</a>
-    </div>
-  </nav>
-</header>
-
+{% include v2/top.html cta="#download" %}
 <main>
 <section class="hero band-grey" id="top">
   <div class="wrap hero-row">
@@ -259,14 +228,7 @@
   </div>
 </section>
 </main>
-
-<footer class="foot">
-  <div class="wrap foot-row">
-    <p>© 2020–{{ site.time | date: "%Y" }} PT Teknologi Bagi Semua</p>
-    <div class="foot-links"><a href="/changelog/">Changelog</a><a href="#faq">FAQ</a><a href="/contact/">Contact</a></div>
-  </div>
-</footer>
-
+{% include v2/bottom.html %}
 <script src="/assets/js/try-grid.js" defer></script>
 <script>
   document.querySelectorAll('.download-link').forEach(function (a) {
