@@ -15,5 +15,22 @@ macos:
   tested: "Sonoma, Sequoia and Tahoe"     # tested-on line
   minimum: "OS X 10.10 Yosemite"
   checked: "December 2026"
-# Grid 2 sections stay hidden until this is true.
-grid2_announced: false
+
+# Grid 2 launch. While `launched` is false the live site shows the Grid 1 page above.
+# On launch day: build and upload the DMG, add it to appcast.xml, set the Paddle
+# product's price to pro_price in Paddle, fill in release_date, then set launched: true.
+grid2:
+  launched: false
+  version: "2.0"
+  release_date: 2026-12-31          # placeholder until the real date is known
+  download_url: /download/Grid-2.0.dmg
+  pro_price: "12.99"                # USD, one-time
+  minimum: "macOS 13 Ventura"
+  notes: |
+    <ul>
+      <li><strong>Free version.</strong> Halves, quarters, maximize, center and moving windows between displays, by keyboard, menu bar or dragging.</li>
+      <li><strong>Saved layouts for each display setup.</strong> Grid puts your windows back when you reconnect the same displays.</li>
+      <li><strong>Automatic Dock hiding,</strong> built in from IntelliDock.</li>
+      <li>New menu bar icon, and updates with Sparkle 2.</li>
+      <li>Requires macOS 13 Ventura or later. Grid 1 owners get Grid Pro at no cost.</li>
+    </ul>
