@@ -1,100 +1,77 @@
 ---
 permalink: /contact/
-layout: default
-title: Contact Us
-subtitle: We'll get back to you as soon as possible.
+layout: page-v2
+title: Contact us
+subtitle: Questions, bugs or ideas. We'll get back to you as soon as we can.
+description: Get in touch about Grid, the window manager for macOS.
 ---
+{%- assign g = site.data.grid -%}
+<div class="contact-row">
+  <form id="contact-form" class="form" action="https://formspree.io/f/xgepkvwa" method="POST">
+    <div class="field">
+      <label for="cf-name">Name</label>
+      <input id="cf-name" name="name" type="text" maxlength="100" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="cf-email">Email</label>
+      <input id="cf-email" name="_replyto" type="email" required autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="cf-subject">Subject</label>
+      <input id="cf-subject" name="_subject" type="text" maxlength="100">
+    </div>
+    <div class="field">
+      <label for="cf-message">Message</label>
+      <textarea id="cf-message" name="message" required></textarea>
+    </div>
+    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button id="submit-button" type="submit" class="btn btn-primary">Send message</button>
+    <p id="status" class="form-status" role="status" aria-live="polite"></p>
+  </form>
 
-<div class="columns is-centered">
-  <div class="column is-half">
-    <form id="contact-form" action="https://formspree.io/f/xgepkvwa" method="POST">
-      <div class="field">
-        <div class="control has-icons-left">
-          <input name="name" class="input" type="text" placeholder="Your name" maxlength="100">
-          <span class="icon is-small is-left">
-            <i class="fas fa-user"></i>
-          </span>
-        </div>
-      </div>
-      <div class="field">
-        <div class="control has-icons-left">
-          <input name="_replyto" class="input" type="email" placeholder="Your email">
-          <span class="icon is-small is-left">
-            <i class="fas fa-envelope"></i>
-          </span>
-        </div>
-      </div>
-      <div class="field">
-        <div class="control">
-          <input name="_subject" class="input" type="text" placeholder="Subject" maxlength="100">
-        </div>
-      </div>
-      <div class="field">
-        <div class="control">
-          <textarea name="message" class="textarea" placeholder="Your message"></textarea>
-        </div>
-        <p id="status" class="help has-text-centered"></p>
-      </div>
-      <div class="field is-grouped is-grouped-centered">
-        <div class="control">
-          <button id="submit-button" type="submit" class="button is-primary">Send</button>
-        </div>
-      </div>
-    </form>
-  </div>
+  <aside class="help">
+    <h2>Before you write</h2>
+    <div>
+      <h3>Lost your license key?</h3>
+      <p>It's in the receipt email from Paddle, sent when you bought Grid. Search your inbox for "Paddle" or "Grid".</p>
+    </div>
+    <div>
+      <h3>Bought Grid 1?</h3>
+      <p>You already have Grid Pro. Install <a href="{{ g.grid2.download_url }}">Grid {{ g.grid2.version }}</a> and your license carries over.</p>
+    </div>
+    <div>
+      <h3>Something not working?</h3>
+      <p>Tell us your Mac model, your macOS version and which version of Grid you're using. It helps us fix things faster.</p>
+    </div>
+    <p><a href="/#faq">More answers in the FAQ →</a></p>
+  </aside>
 </div>
 
 <script>
-  window.addEventListener("DOMContentLoaded", function() {
-
-    // get the form elements defined in your form HTML above
-    
-    var form = document.getElementById("contact-form");
-    var button = document.getElementById("submit-button");
-    var status = document.getElementById("status");
-
-    // Success and Error functions for after the form is submitted
-    
-    function success() {
-      button.classList.remove('is-loading');
-      button.disabled = true
-      button.innerHTML = 'Sent'
-    }
-
-    function error() {
-      button.classList.remove('is-loading');
-      button.disabled = false
-      status.classList.add('is-danger');
-      status.innerHTML = "Oops! There was a problem.";
-    }
-
-    // handle the form submission event
-
-    form.addEventListener("submit", function(ev) {
+  (function () {
+    var form = document.getElementById('contact-form');
+    var button = document.getElementById('submit-button');
+    var status = document.getElementById('status');
+    form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      button.classList.add('is-loading');
-      button.disabled = true
-      status.classList.remove('is-danger');
-      status.innerHTML = '';
-      var data = new FormData(form);
-      ajax(form.method, form.action, data, success, error);
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      status.className = 'form-status';
+      status.textContent = '';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          form.reset();
+          button.textContent = 'Sent';
+          status.className = 'form-status ok';
+          status.textContent = 'Thanks! Your message is on its way.';
+        })
+        .catch(function () {
+          button.disabled = false;
+          button.textContent = 'Send message';
+          status.className = 'form-status err';
+          status.textContent = 'Something went wrong. Please try again in a moment.';
+        });
     });
-  });
-  
-  // helper function for sending an AJAX request
-
-  function ajax(method, url, data, success, error) {
-    var xhr = new XMLHttpRequest();
-    xhr.open(method, url);
-    xhr.setRequestHeader("Accept", "application/json");
-    xhr.onreadystatechange = function() {
-      if (xhr.readyState !== XMLHttpRequest.DONE) return;
-      if (xhr.status === 200) {
-        success(xhr.response, xhr.responseType);
-      } else {
-        error(xhr.status, xhr.response, xhr.responseType);
-      }
-    };
-    xhr.send(data);
-  }
+  })();
 </script>

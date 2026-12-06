@@ -1,31 +1,36 @@
 ---
 permalink: /changelog/
-layout: default
+layout: page-v2
 title: Changelog
-subtitle: What's new in Grid.
+subtitle: What's new in each version of Grid.
 description: Release notes for every version of Grid, the window manager for macOS.
 ---
 {%- assign g = site.data.grid -%}
-<div class="columns is-centered">
-  <div class="column is-8">
-    {% if g.grid2.launched %}
-    <article class="release" id="v{{ g.grid2.version | replace: '.', '-' }}">
-      <h2 class="title is-4 mb-1">Grid {{ g.grid2.version }}</h2>
-      <p class="has-text-grey mb-3"><time datetime="{{ g.grid2.release_date | date: '%Y-%m-%d' }}">{{ g.grid2.release_date | date: "%B %-d, %Y" }}</time></p>
-      <div class="content">{{ g.grid2.notes }}</div>
-      <p><a href="{{ g.grid2.download_url }}">Download Grid {{ g.grid2.version }}</a></p>
-    </article>
-    {% endif %}
-    <div class="notification is-primary is-light">
-      Grid {{ g.version }} was last tested on macOS {{ g.macos.tested }} in {{ g.macos.checked }}.
-      <a href="{{ g.download_url }}">Download Grid {{ g.version }}</a>
-    </div>
-    {% for release in site.data.releases %}
-    <article class="release" id="v{{ release.version | replace: '.', '-' }}">
-      <h2 class="title is-4 mb-1">Grid {{ release.version }}</h2>
-      <p class="has-text-grey mb-3"><time datetime="{{ release.date | date: '%Y-%m-%d' }}">{{ release.date | date: "%B %-d, %Y" }}</time></p>
-      {% if release.notes %}<div class="content">{{ release.notes }}</div>{% endif %}
-    </article>
-    {% endfor %}
-  </div>
+{%- assign g2 = site.data.grid.grid2 -%}
+<div class="note">
+  <span><strong>On macOS 12 or earlier?</strong> Grid {{ g.version }} works back to {{ g.macos.minimum }}.</span>
+  <a href="{{ g.download_url }}">Download Grid {{ g.version }}</a>
 </div>
+
+<article class="release" id="v{{ g2.version | replace: '.', '-' }}">
+  <div class="release-meta">
+    <h2>Grid {{ g2.version }}</h2>
+    <time datetime="{{ g2.release_date | date: '%Y-%m-%d' }}">{{ g2.release_date | date: "%B %-d, %Y" }}</time>
+    <span class="tag">Latest</span>
+  </div>
+  <div class="release-notes">
+    {{ g2.notes }}
+    <a href="{{ g2.download_url }}" class="btn btn-primary btn-sm download-link">Download Grid {{ g2.version }}</a>
+  </div>
+</article>
+{% for release in site.data.releases %}
+<article class="release" id="v{{ release.version | replace: '.', '-' }}">
+  <div class="release-meta">
+    <h2>Grid {{ release.version }}</h2>
+    <time datetime="{{ release.date | date: '%Y-%m-%d' }}">{{ release.date | date: "%B %-d, %Y" }}</time>
+  </div>
+  <div class="release-notes">
+    {% if release.notes %}{{ release.notes }}{% else %}<p class="empty">No release notes for this version.</p>{% endif %}
+  </div>
+</article>
+{% endfor %}
