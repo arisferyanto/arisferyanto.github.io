@@ -1,0 +1,243 @@
+{%- assign g = site.data.grid -%}
+{%- assign g2 = site.data.grid.grid2 -%}
+{% include v2/top.html cta="#download" hreflang=true lang="de" %}
+<main>
+<section class="hero band-grey" id="top">
+  <div class="wrap hero-row">
+    <div class="hero-copy">
+      <p class="pill"><span class="dot"></span>Grid {{ g2.version }} · Läuft mit macOS {{ g.macos.latest }}</p>
+      <h1>Fenster wischen. Sitzt.</h1>
+      <p class="lead">Zeiger auf die Titelleiste eines Fensters, mit zwei Fingern wischen. Grid schiebt es in eine Hälfte, eine Ecke, ein Drittel oder auf den ganzen Bildschirm und blendet das Dock aus, wenn ein Fenster den Platz braucht. Tastenkürzel, Ziehen und die Menüleiste funktionieren auch. Kostenlos zum Start.</p>
+      <div class="btn-row">
+        <a href="{{ g2.download_url }}" class="btn btn-primary btn-lg download-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Für Mac laden
+        </a>
+        <a href="{{ g.paddle.checkout_url }}" class="btn btn-outline btn-lg buy-button" data-product="{{ g.paddle.product }}">Grid Pro kaufen · <span class="grid-price">${{ g2.pro_price }}</span></a>
+      </div>
+      <p class="fine">Mit kostenloser Version · Pro {{ g.trial_days }} Tage gratis testen · Einmalkauf, kein Abo · ab macOS 13 Ventura</p>
+    </div>
+
+    <div class="hero-pic">
+      <div class="mac" aria-hidden="true">
+        <div class="screen">
+          <div class="menubar"><b>Safari</b><span>Ablage</span><span>Bearbeiten</span><span>Darstellung</span><i></i><span>9:41</span></div>
+          <div class="win w-back"><div class="tb"><s></s><s></s><s></s></div><div class="lines"><u style="width:60%"></u><u style="width:85%"></u><u style="width:72%"></u></div></div>
+          <div class="win demo-win active"><div class="tb tb-accent"><s></s><s></s><s></s></div><div class="lines"><u style="width:70%"></u><u style="width:90%"></u><em></em><u style="width:76%"></u></div></div>
+          <div class="demo-dock"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="stand"></div>
+      </div>
+      <div class="demo-caption">
+        <div class="pad" aria-hidden="true"><div class="fingers"><span></span><span></span></div></div>
+        <div class="captions">
+          <p class="cap cap-1"><span>Nach links: <b>linke Hälfte</b></span><small>Das Dock macht Platz</small></p>
+          <p class="cap cap-2"><span>Nach oben: <b>ganzer Bildschirm</b></span><small>Das Dock bleibt versteckt</small></p>
+          <p class="cap cap-3"><span>Rechts, dann oben: <b>Ecke oben rechts</b></span><small>Genug Platz, das Dock kommt zurück</small></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap strip-grid">
+    <p><strong>Bei einem Apple Event gezeigt</strong><br>Am 18. Oktober zu sehen. <a href="https://youtu.be/exM1uajp--A?t=1618" target="_blank" rel="noopener">Ausschnitt ansehen</a></p>
+    <p><strong>Jeder Bildschirm, jede Ausrichtung</strong><br>Funktioniert mit mehreren Displays.</p>
+    <p><strong>Datenschutz von Anfang an</strong><br>Grid sammelt keine Daten. Deine E-Mail-Adresse dient nur der Zahlungsabwicklung.</p>
+    <p><strong>Mit Homebrew installieren</strong><br><code>brew install grid</code></p>
+  </div>
+</section>
+
+<section class="band try" id="try">
+  <div class="wrap try-row">
+    <div class="try-copy">
+      <h2>Gleich hier ausprobieren.</h2>
+      <p>Zeiger auf die blaue Titelleiste und mit zwei Fingern auf dem Trackpad oder der Magic Mouse wischen. Das Fenster rastet ein, genau wie mit Grid auf deinem Mac.</p>
+      <p class="fine">Kein Trackpad? Tippe stattdessen auf ein Ziel.</p>
+      <div class="chips" role="group" aria-label="Demo-Fenster einrasten">
+        <button type="button" class="chip" data-rect="left">Linke Hälfte</button>
+        <button type="button" class="chip" data-rect="right">Rechte Hälfte</button>
+        <button type="button" class="chip" data-rect="max">Ganzer Bildschirm</button>
+        <button type="button" class="chip" data-rect="bottom">Untere Hälfte</button>
+        <button type="button" class="chip" data-rect="tl">Ecke oben links</button>
+        <button type="button" class="chip" data-rect="br">Ecke unten rechts</button>
+        <button type="button" class="chip" data-rect="third">Linkes Drittel</button>
+      </div>
+      <p class="fine">Mit Grid: nach links oder rechts für eine Hälfte, nach oben für den ganzen Bildschirm, nach unten für die untere Hälfte. Wische danach in eine andere Richtung für eine Ecke. Mit Umschalt für Drittel, mit Control auf ein anderes Display.</p>
+    </div>
+    <div class="try-stage">
+      <div class="try-screen">
+        <div class="try-win" id="try-win">
+          <div class="try-inner">
+            <div class="try-bar" id="try-bar"><s></s><s></s><s></s><span>Hier wischen</span></div>
+            <p class="try-label" id="try-label" aria-live="polite">Dein Fenster</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap stack-48">
+    <div class="intro">
+      <h2>Fünf Wege zum Einrasten. Nimm den, der gerade am nächsten liegt.</h2>
+    </div>
+    <div class="cards">
+      <article class="card" id="gestures">
+        <div class="mini mini-trackpad" aria-hidden="true"><div class="mini-bar"><b></b><span class="mini-icon"></span></div><div class="mini-win"><div class="mini-tb"><s></s><s></s><s></s></div></div><div class="mini-dock"><i></i><i></i><i></i><i></i><i></i></div><div class="m-pad"><span></span><span></span></div></div>
+        <h3>Auf der Titelleiste wischen <span class="tag">Pro</span></h3>
+        <p>Auf der Titelleiste nach links oder rechts für eine Hälfte, nach oben zum Maximieren, nach unten für die untere Hälfte. Weiterwischen für eine Ecke. Mit Umschalt für Drittel, mit Control auf ein anderes Display.</p>
+      </article>
+      <article class="card">
+        <div class="mini mini-mouse" aria-hidden="true"><div class="mini-bar"><b></b><span class="mini-icon"></span></div><div class="mini-win"><div class="mini-tb"><s></s><s></s><s></s></div></div><div class="mini-dock"><i></i><i></i><i></i><i></i><i></i></div><div class="m-mouse"><span></span></div></div>
+        <h3>Gesten mit der Magic Mouse <span class="tag">Pro</span></h3>
+        <p>Dieselben Gesten funktionieren auf der Magic Mouse. Die Tastatur brauchst du dafür nicht.</p>
+      </article>
+      <article class="card">
+        <div class="mini mini-keys" aria-hidden="true"><div class="mini-bar"><b></b><span class="mini-icon"></span></div><div class="mini-win"><div class="mini-tb"><s></s><s></s><s></s></div></div><div class="mini-dock"><i></i><i></i><i></i><i></i><i></i></div><div class="m-kbd k1"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd></div><div class="m-kbd k2"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>I</kbd></div></div>
+        <h3>Tastenkürzel</h3>
+        <p>Hälften, Viertel, Maximieren, Zentrieren und nächstes oder vorheriges Display. Voreinstellungen wie ⌃⌥← für die linke Hälfte, oder eigene Kürzel. Drittel mit Pro.</p>
+      </article>
+      <article class="card">
+        <div class="mini mini-drag" aria-hidden="true"><div class="mini-bar"><b></b><span class="mini-icon"></span></div><div class="mini-win"><div class="mini-tb"><s></s><s></s><s></s></div></div><div class="mini-dock"><i></i><i></i><i></i><i></i><i></i></div><div class="m-edge"></div><svg class="m-cursor" viewBox="0 0 16 22" width="16" height="22"><path d="M1 1v17l4.5-4 3 7 3-1.4-3-6.8H14z" fill="#0f1720" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <h3>An Rand oder Ecke ziehen</h3>
+        <p>Fenster an den Bildschirmrand ziehen und loslassen.</p>
+      </article>
+      <article class="card">
+        <div class="mini mini-menu" aria-hidden="true"><div class="mini-bar"><b></b><span class="mini-icon"></span></div><div class="mini-win"><div class="mini-tb"><s></s><s></s><s></s></div></div><div class="mini-dock"><i></i><i></i><i></i><i></i><i></i></div><ul class="m-menu"><li>Links</li><li>Rechts</li><li>Oben</li><li>Unten</li><li>Oben links</li><li class="pick">Oben rechts</li><li>Maximieren</li></ul></div>
+        <h3>Über die Menüleiste</h3>
+        <p>Wähle im Grid-Menü einen Platz für das vorderste Fenster. Bleibt Platz für das Dock, bleibt es sichtbar.</p>
+      </article>
+      <article class="card card-dark">
+        <h3>Kostenlos starten.</h3>
+        <p>Einrasten per Tastatur, Menüleiste und Ziehen bleibt kostenlos. Mit Pro kommen Gesten und Drittel dazu.</p>
+        <a href="{{ g2.download_url }}" class="btn btn-white download-link">Für Mac laden</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band-dark" id="new">
+  <div class="wrap stack-48">
+    <div class="intro">
+      <p class="eyebrow">Neu in Grid {{ g2.version }}</p>
+      <h2>Neu gebaut für das macOS von heute.</h2>
+    </div>
+    <div class="new-grid">
+      <div class="new-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="9" rx="1.5"/><rect x="17" y="7" width="5" height="10" rx="1"/><path d="M6 17h5"/></svg>
+        <h3>Layouts für jede Display-Kombination <span class="tag">Pro</span></h3>
+        <p>Grid merkt sich, wo deine Fenster bei jeder Display-Kombination lagen, und stellt sie wieder her, sobald du dieselben Displays anschließt.</p>
+      </div>
+      <div class="new-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M7 14h10" stroke-dasharray="2 2"/></svg>
+        <h3>Das Dock versteckt sich <span class="tag">Pro</span></h3>
+        <p>Das Dock verschwindet, wenn ein Fenster den Platz braucht, und kommt zurück, wenn nicht. Übernommen aus IntelliDock.</p>
+      </div>
+      <div class="new-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/></svg>
+        <h3>Kostenlos zum Start</h3>
+        <p>Alle Pro-Funktionen kannst du {{ g.trial_days }} Tage gratis testen. Danach bleiben Hälften, Viertel, Maximieren, Zentrieren und der Wechsel zwischen Displays dauerhaft kostenlos. Pro schaltet den Rest frei.</p>
+      </div>
+      <div class="new-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+        <h3>Automatische Updates</h3>
+        <p>Grid sucht mit Sparkle 2 selbst nach neuen Versionen und fragt, bevor es installiert.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-grey" id="pricing">
+  <div class="wrap-narrow stack-40">
+    <div class="intro center">
+      <h2>Kostenlos nutzbar. ${{ g2.pro_price }} für alles.</h2>
+      <p>Kein Abo. Eine Pro-Lizenz gilt für bis zu {{ g.activations }} Macs. Pro {{ g.trial_days }} Tage gratis testen, ohne Kreditkarte. Der Preis wird beim Bezahlen in deiner Währung angezeigt.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Grid Free</h3>
+        <p class="amount">$0</p>
+        <ul class="ticks">
+          <li>Hälften, Viertel, Maximieren und Zentrieren</li>
+          <li>Fenster zwischen Displays verschieben</li>
+          <li>Per Tastatur, Menüleiste oder Ziehen</li>
+        </ul>
+        <a href="{{ g2.download_url }}" class="btn btn-outline btn-block download-link">Kostenlos laden</a>
+      </div>
+      <div class="plan plan-pro">
+        <div class="plan-head"><h3>Grid Pro</h3><span class="badge">Einmalkauf</span></div>
+        <p class="amount"><span class="grid-price">${{ g2.pro_price }}</span></p>
+        <ul class="ticks">
+          <li>Alles aus Free</li>
+          <li>Drittel</li>
+          <li>Gesten mit Trackpad und Magic Mouse</li>
+          <li>Gespeicherte Layouts für jede Display-Kombination</li>
+          <li>Dock automatisch ausblenden</li>
+          <li>Auf bis zu {{ g.activations }} Macs nutzen</li>
+        </ul>
+        <a href="{{ g.paddle.checkout_url }}" class="btn btn-primary btn-block buy-button" data-product="{{ g.paddle.product }}">Grid Pro kaufen</a>
+        <p class="fine center">Sichere Zahlung über Paddle. Karte, PayPal oder Apple Pay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap stack-32">
+    <h2 class="h-sm">Das sagen Nutzer</h2>
+    <div class="quotes">
+      <figure><blockquote>“Thank you for this great app, I really love it!”</blockquote><figcaption>Grid-Nutzer, USA</figcaption></figure>
+      <figure><blockquote>“Love the application and I hope you will keep improving it!”</blockquote><figcaption>Grid-Nutzer, Niederlande</figcaption></figure>
+      <figure><blockquote>“I just bought Grid app, it's awesome!”</blockquote><figcaption>Grid-Nutzer, Mexiko</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band-rule" id="faq">
+  <div class="wrap faq-row">
+    <div class="faq">
+      <h2 class="h-sm">Fragen</h2>
+      <div><h3>Auf wie vielen Macs kann ich eine Lizenz nutzen?</h3><p>Auf bis zu {{ g.activations }}.</p></div>
+      <div><h3>Wie funktioniert der kostenlose Test?</h3><p>Lade Grid, und alle Pro-Funktionen laufen {{ g.trial_days }} Tage, ohne Kreditkarte oder Anmeldung. Danach funktionieren die kostenlosen Funktionen weiter, und du kannst Pro jederzeit freischalten.</p></div>
+      <div><h3>Ich habe Grid 1 gekauft. Muss ich nochmal zahlen?</h3><p>Nein. Wer Grid 1 gekauft hat, hat Grid Pro schon.</p></div>
+      <div><h3>Warum gibt es Grid nicht im App Store?</h3><p>Apps im App Store müssen in einer Sandbox laufen, und eine solche App kann die Fenster anderer Apps nicht verschieben oder in der Größe ändern.</p></div>
+      <div><h3>Ist das Bezahlen außerhalb des App Store sicher?</h3><p>Die Zahlung läuft über <a href="https://paddle.com" target="_blank" rel="noopener">Paddle</a>, mit Karte, PayPal oder Apple Pay. Paddle stellt eine Rechnung mit ausgewiesener Mehrwertsteuer aus.</p></div>
+      <div><h3>Welche macOS-Versionen werden unterstützt?</h3><p>Grid {{ g2.version }} läuft ab macOS 13 Ventura, auch auf {{ g.macos.latest }}. Auf älteren Macs funktioniert <a href="{{ g.download_url }}">Grid {{ g.version }}</a> bis zurück zu {{ g.macos.minimum }}.</p></div>
+      <div><h3>Ist Grid auf Deutsch?</h3><p>Die App selbst ist auf Englisch. Die Bedienung besteht vor allem aus Gesten und Tastenkürzeln, deshalb fällt das kaum auf.</p></div>
+    </div>
+    <aside class="releases">
+      <h2 class="h-xs">Neueste Versionen</h2>
+      <div><p><b>Grid {{ g2.version }}</b> <span>· {{ g2.release_date | date: "%-d.%-m.%Y" }}</span></p><p>Kostenlose Version, Layouts pro Display, Dock ausblenden, neues Menüleisten-Symbol.</p></div>
+      {%- for release in site.data.releases limit: 2 %}
+      <div><p><b>Grid {{ release.version }}</b> <span>· {{ release.date | date: "%-d.%-m.%Y" }}</span></p>{{ release.notes | strip_html | truncatewords: 14 | prepend: '<p>' | append: '</p>' }}</div>
+      {%- endfor %}
+      <a href="/changelog/" class="more">Alle Änderungen (Englisch) →</a>
+    </aside>
+  </div>
+</section>
+
+<section class="band band-accent" id="download">
+  <div class="wrap-narrow center stack-22">
+    <h2>Bring Ordnung in deine Fenster.</h2>
+    <div class="btn-row center">
+      <a href="{{ g2.download_url }}" class="btn btn-white btn-lg download-link">Für Mac laden</a>
+      <a href="{{ g.paddle.checkout_url }}" class="btn btn-ghost btn-lg buy-button" data-product="{{ g.paddle.product }}">Grid Pro kaufen · <span class="grid-price">${{ g2.pro_price }}</span></a>
+    </div>
+    <p>Auch von uns: <a href="https://mightymac.app/intellidock/">IntelliDock</a>.</p>
+  </div>
+</section>
+</main>
+{% include v2/bottom.html lang="de" %}
+<script>window.tryGridNames = { left: 'Linke Hälfte', right: 'Rechte Hälfte', max: 'Ganzer Bildschirm', bottom: 'Untere Hälfte', top: 'Obere Hälfte', tl: 'Ecke oben links', tr: 'Ecke oben rechts', bl: 'Ecke unten links', br: 'Ecke unten rechts', third: 'Linkes Drittel', firstTwo: 'Linke zwei Drittel', center: 'Mittleres Drittel', lastTwo: 'Rechte zwei Drittel', lastThird: 'Rechtes Drittel', snapped: 'Eingerastet' };</script>
+<script src="/assets/js/try-grid.js" defer></script>
+<script>
+  document.querySelectorAll('.download-link').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.dataLayer) dataLayer.push({ event: 'download-button-click' }); });
+  });
+</script>
+{% include footer-scripts.html %}
+</body>
+</html>

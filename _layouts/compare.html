@@ -1,26 +1,59 @@
 ---
-layout: default
 ---
 {%- comment -%}
-  Comparison page. Front matter: competitor, rows (list of {feature, grid, other}), plus Markdown/HTML body.
-  Values: true, false, or a short string.
+  Comparison page in the Grid 2 design.
+  Front matter: title, subtitle, description, competitor, checked (when the facts were last checked),
+  rows (list of {feature, grid, other}). Values: true, false, or a short string.
+  The page body (HTML) goes above the table.
 {%- endcomment -%}
+{%- assign g = site.data.grid -%}
+{%- assign g2 = site.data.grid.grid2 -%}
+{% include v2/top.html page_css=true %}
+<main>
+  <section class="page-head band-grey">
+    <div class="wrap-narrow">
+      <p class="eyebrow">Compare</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
+    </div>
+  </section>
+  <section class="page-body">
+    <div class="wrap-narrow compare">
+      <div class="compare-copy">
 {{ content }}
-<div class="table-container my-6">
-  <table class="table is-fullwidth is-striped compare-table">
-    <thead><tr><th></th><th>Grid</th><th>{{ page.competitor }}</th></tr></thead>
-    <tbody>
-      {% for row in page.rows %}
-      <tr>
-        <td>{{ row.feature }}</td>
-        {% for v in (1..2) %}{% if v == 1 %}{% assign val = row.grid %}{% else %}{% assign val = row.other %}{% endif %}
-        <td>{% if val == true %}<span class="icon has-text-success"><i class="fas fa-check"></i></span>{% elsif val == false %}<span class="icon has-text-grey-light"><i class="fas fa-minus"></i></span>{% else %}{{ val }}{% endif %}</td>
-        {% endfor %}
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-<div class="has-text-centered my-6">
-  {% include buy-buttons.html %}
-</div>
+      </div>
+      <div class="compare-scroll">
+        <table class="compare-table">
+          <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Grid</th><th scope="col">{{ page.competitor }}</th></tr></thead>
+          <tbody>
+            {%- for row in page.rows %}
+            <tr>
+              <th scope="row">{{ row.feature }}</th>
+              {%- for v in (1..2) -%}{%- if v == 1 -%}{%- assign val = row.grid -%}{%- else -%}{%- assign val = row.other -%}{%- endif %}
+              <td>{% if val == true %}<span class="yes" aria-label="Yes">✓</span>{% elsif val == false %}<span class="no" aria-label="No">–</span>{% else %}{{ val }}{% endif %}</td>
+              {%- endfor %}
+            </tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">Facts about {{ page.competitor }} checked against its own website or App Store page in {{ page.checked }}. Spot something out of date? <a href="/contact/">Let us know</a>.</p>
+      <div class="compare-cta">
+        <h2>Try Grid free.</h2>
+        <p>Every Pro feature works free for {{ g.trial_days }} days, no card needed. After that, the free version keeps working, and Pro is a one-time ${{ g2.pro_price }} for up to {{ g.activations }} Macs.</p>
+        <div class="btn-row">
+          <a href="{{ g2.download_url }}" class="btn btn-primary download-link">Download for Mac</a>
+          <a href="{{ g.paddle.checkout_url }}" class="btn btn-outline buy-button" data-product="{{ g.paddle.product }}">Buy Grid Pro · <span class="grid-price">${{ g2.pro_price }}</span></a>
+        </div>
+      </div>
+      <p class="compare-more">Other comparisons:
+        {%- assign others = site.pages | where: "layout", "compare" | sort: "title" -%}
+        {%- for p in others -%}{%- if p.url != page.url %} <a href="{{ p.url }}">{{ p.title }}</a>{%- endif -%}{%- endfor -%}
+      </p>
+    </div>
+  </section>
+</main>
+{% include v2/bottom.html %}
+{% include footer-scripts.html %}
+</body>
+</html>

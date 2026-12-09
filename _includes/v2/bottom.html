@@ -3,7 +3,11 @@
 <footer class="foot">
   <div class="wrap foot-row">
     <p>© 2020–{{ site.time | date: "%Y" }} PT Teknologi Bagi Semua</p>
-    <div class="foot-links"><a href="/changelog/">Changelog</a><a href="/#faq">FAQ</a><a href="/contact/">Contact</a></div>
+    {%- if include.lang == 'de' -%}
+    <div class="foot-links"><a href="/" hreflang="en">English</a><a href="/changelog/">Changelog</a><a href="/contact/">Kontakt</a></div>
+    {%- else -%}
+    <div class="foot-links"><a href="/compare/rectangle/">Grid vs Rectangle</a><a href="/compare/magnet/">Grid vs Magnet</a><a href="/changelog/">Changelog</a><a href="/#faq">FAQ</a><a href="/contact/">Contact</a><a href="/de/" hreflang="de" lang="de">Deutsch</a></div>
+    {%- endif -%}
   </div>
 </footer>
 
