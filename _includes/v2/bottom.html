@@ -1,22 +1,5 @@
 {%- comment -%} Grid 2 pages: footer. {%- endcomment -%}
 
-{%- assign nl = site.data.grid.newsletter -%}
-{%- if nl.form_action and nl.form_action != "" %}
-<section class="signup band-rule" id="news">
-  <div class="wrap signup-row">
-    <div>
-      <h2 class="h-xs">Get Grid news</h2>
-      <p>New features and the occasional discount. A few emails a year, unsubscribe any time.</p>
-    </div>
-    <form class="signup-form" action="{{ nl.form_action }}" method="post" target="_blank">
-      <label class="visually-hidden" for="signup-email">Email address</label>
-      <input id="signup-email" type="email" name="{{ nl.email_field | default: 'email' }}" placeholder="you@example.com" autocomplete="email" required>
-      <button type="submit" class="btn btn-primary">Subscribe</button>
-    </form>
-  </div>
-</section>
-{%- endif %}
-
 <footer class="foot">
   <div class="wrap foot-row">
     <p>© 2020–{{ site.time | date: "%Y" }} PT Teknologi Bagi Semua</p>
