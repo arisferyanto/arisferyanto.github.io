@@ -1,6 +1,6 @@
 {%- comment -%} Grid 2 pages: <head> and the sticky nav. Leaves <body> open. {%- endcomment -%}
 <!DOCTYPE html>
-<html lang="{{ site.language | default: 'en' }}">
+<html lang="{{ include.lang | default: site.language | default: 'en' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/v2.css">
+  {%- if include.hreflang %}
+  <link rel="alternate" hreflang="en" href="https://macgrid.app/">
+  <link rel="alternate" hreflang="de" href="https://macgrid.app/de/">
+  <link rel="alternate" hreflang="x-default" href="https://macgrid.app/">
+  {%- endif %}
   {%- if include.page_css %}
   <link rel="stylesheet" href="/assets/css/v2-pages.css">
   {%- endif %}
@@ -24,12 +29,21 @@
   <nav class="wrap nav-row" aria-label="Main">
     <a href="/" class="brand"><img src="/assets/img/logo.png" alt="" width="28" height="28"><span>Grid</span></a>
     <div class="nav-links">
+      {%- if include.lang == 'de' %}
+      <a href="/de/#features">Funktionen</a>
+      <a href="/de/#new">Neu</a>
+      <a href="/de/#pricing">Preise</a>
+      <a href="/de/#faq">Fragen</a>
+      <a href="/" hreflang="en" lang="en">English</a>
+      <a href="{{ include.cta | default: '/de/#download' }}" class="btn btn-primary btn-sm">Kostenlos laden</a>
+      {%- else %}
       <a href="/#features">Features</a>
       <a href="/#new">What's new</a>
       <a href="/#pricing">Pricing</a>
       <a href="/#faq">FAQ</a>
       <a href="/changelog/">Changelog</a>
       <a href="{{ include.cta | default: '/#download' }}" class="btn btn-primary btn-sm">Download free</a>
+      {%- endif %}
     </div>
   </nav>
 </header>

@@ -28,6 +28,10 @@
     lastTwo: { l: T, t: 0, w: 2 * T, h: 100, name: 'Right two thirds' },
     lastThird: { l: 2 * T, t: 0, w: T, h: 100, name: 'Right third' }
   };
+  // Pages in other languages can rename the positions: window.tryGridNames = { left: '…', snapped: '…' }.
+  var NAMES = window.tryGridNames || {};
+  Object.keys(RECTS).forEach(function (k) { if (NAMES[k]) RECTS[k].name = NAMES[k]; });
+
   // Grid's Shift order, moving toward the left (or up). Toward the right (or down) is the reverse.
   var THIRDS_TOWARD_LEFT = ['lastThird', 'lastTwo', 'center', 'firstTwo', 'third'];
 
@@ -50,7 +54,7 @@
     win.style.width = rect.w + '%';
     win.style.height = rect.h + '%';
     var key = keyOf(rect);
-    label.textContent = key ? RECTS[key].name : 'Snapped';
+    label.textContent = key ? RECTS[key].name : (NAMES.snapped || 'Snapped');
   }
 
   document.querySelectorAll('.chip[data-rect]').forEach(function (button) {
