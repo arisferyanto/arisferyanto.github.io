@@ -305,6 +305,15 @@ code { background: var(--grey); padding: 2px 6px; border-radius: 4px; font-size:
 .releases div p + p { font-size: 15px; color: var(--ink-2); }
 .releases .more { font-weight: 600; font-size: 15px; }
 
+/* Email signup */
+.signup { padding: 40px 24px; border-top: 1px solid var(--rule); }
+.signup-row { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+.signup-row p { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+.signup-form { display: flex; gap: 10px; flex: 1 1 340px; max-width: 460px; }
+.signup-form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.signup-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* Footer */
 .foot { padding: 32px 24px; font-size: 14px; color: var(--ink-3); }
 .foot-row { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }

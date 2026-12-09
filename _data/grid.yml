@@ -5,7 +5,13 @@ download_url: /download/Grid-1.4.dmg
 price: "3.95"            # USD, one-time. Shown until Paddle returns the visitor's local price.
 currency: USD
 activations: 3
-trial_days: 7
+trial_days: 7            # Pro trial length, shown on the home page. Keep in step with the app.
+# Email signup shown above the footer of every Grid 2 page. Leave form_action empty to hide it.
+# Paste the form "action" URL from your email tool's embed code, e.g. for Buttondown:
+# https://buttondown.com/api/emails/embed-subscribe/YOUR-USERNAME
+newsletter:
+  form_action: ""
+  email_field: email       # the email input's "name" in that embed code
 paddle:
   vendor: 122455
   product: 634327
