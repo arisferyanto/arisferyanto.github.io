@@ -44,7 +44,7 @@
   <div class="wrap strip-grid">
     <p><strong>Bei einem Apple Event gezeigt</strong><br>Am 18. Oktober zu sehen. <a href="https://youtu.be/exM1uajp--A?t=1618" target="_blank" rel="noopener">Ausschnitt ansehen</a></p>
     <p><strong>Jeder Bildschirm, jede Ausrichtung</strong><br>Funktioniert mit mehreren Displays.</p>
-    <p><strong>Datenschutz von Anfang an</strong><br>Grid sammelt keine Daten. Deine E-Mail-Adresse dient nur der Zahlungsabwicklung.</p>
+    <p><strong>Bleibt auf deinem Mac</strong><br>Grid ordnet nur deine Fenster an, und was es über sie weiß, bleibt auf deinem Mac. <a href="#privacy">Mehr</a></p>
     <p><strong>Mit Homebrew installieren</strong><br><code>brew install grid</code></p>
   </div>
 </section>
@@ -203,6 +203,7 @@
       <div><h3>Auf wie vielen Macs kann ich eine Lizenz nutzen?</h3><p>Auf bis zu {{ g.activations }}.</p></div>
       <div><h3>Wie funktioniert der kostenlose Test?</h3><p>Lade Grid, und alle Pro-Funktionen laufen {{ g.trial_days }} Tage, ohne Kreditkarte oder Anmeldung. Danach funktionieren die kostenlosen Funktionen weiter, und du kannst Pro jederzeit freischalten.</p></div>
       <div><h3>Ich habe Grid 1 gekauft. Muss ich nochmal zahlen?</h3><p>Nein. Wer Grid 1 gekauft hat, hat Grid Pro schon.</p></div>
+      <div id="privacy"><h3>Was macht Grid mit meinen Daten?</h3><p>Grid bittet um Zugriff auf die Bedienungshilfen, damit es Fenster bewegen und ihre Größe ändern kann. Diesen Zugriff nutzt Grid nur, um deine Fenster anzuordnen. Grid öffnet keine Dateien, Nachrichten, Fotos oder deinen Browserverlauf und zeichnet nicht auf, was du tippst. Was Grid über deine Fenster weiß, bleibt auf deinem Mac. Online geht Grid nur für Updates und für die Lizenzierung über Paddle. Wenn du Grid Pro kaufst, verarbeitet Paddle deine E-Mail-Adresse und die Zahlung.</p></div>
       <div><h3>Warum gibt es Grid nicht im App Store?</h3><p>Apps im App Store müssen in einer Sandbox laufen, und eine solche App kann die Fenster anderer Apps nicht verschieben oder in der Größe ändern.</p></div>
       <div><h3>Ist das Bezahlen außerhalb des App Store sicher?</h3><p>Die Zahlung läuft über <a href="https://paddle.com" target="_blank" rel="noopener">Paddle</a>, mit Karte, PayPal oder Apple Pay. Paddle stellt eine Rechnung mit ausgewiesener Mehrwertsteuer aus.</p></div>
       <div><h3>Welche macOS-Versionen werden unterstützt?</h3><p>Grid {{ g2.version }} läuft ab macOS 13 Ventura, auch auf {{ g.macos.latest }}. Auf älteren Macs funktioniert <a href="{{ g.download_url }}">Grid {{ g.version }}</a> bis zurück zu {{ g.macos.minimum }}.</p></div>
