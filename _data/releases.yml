@@ -1,5 +1,15 @@
 # Newest first. `notes` is HTML. Shown on /changelog/.
 # Sparkle's appcast.xml is still the source the app reads; add new releases there too.
+- version: "2.0"
+  date: 2026-12-05
+  notes: |
+    <ul>
+      <li><strong>Free version.</strong> Halves, quarters, maximize, center and moving windows between displays, by keyboard, menu bar or dragging.</li>
+      <li><strong>Saved layouts for each display setup.</strong> Grid puts your windows back when you reconnect the same displays.</li>
+      <li><strong>Automatic Dock hiding,</strong> built in from IntelliDock.</li>
+      <li>New menu bar icon, and updates with Sparkle 2.</li>
+      <li>Requires macOS 13 Ventura or later. Grid 1 owners get Grid Pro at no cost.</li>
+    </ul>
 - version: "1.4"
   date: 2021-03-28
   notes: |

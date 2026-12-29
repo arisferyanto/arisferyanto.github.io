@@ -21,16 +21,28 @@ macos:
 # product's price to pro_price in Paddle, fill in release_date, then set launched: true.
 grid2:
   launched: true
-  version: "2.0"
-  release_date: 2026-12-05
-  download_url: /download/Grid-2.0.dmg
+  version: "2.0.1"
+  release_date: 2026-12-29
+  download_url: /download/Grid-2.0.1.dmg
   pro_price: "12.99"                # USD, one-time
   minimum: "macOS 13 Ventura"
   notes: |
+    <h3>macOS 27.3</h3>
     <ul>
-      <li><strong>Free version.</strong> Halves, quarters, maximize, center and moving windows between displays, by keyboard, menu bar or dragging.</li>
-      <li><strong>Saved layouts for each display setup.</strong> Grid puts your windows back when you reconnect the same displays.</li>
-      <li><strong>Automatic Dock hiding,</strong> built in from IntelliDock.</li>
-      <li>New menu bar icon, and updates with Sparkle 2.</li>
-      <li>Requires macOS 13 Ventura or later. Grid 1 owners get Grid Pro at no cost.</li>
+      <li>macOS 27.3 changed how you give Grid permission to move windows, and shows five warnings before you can allow it in every app. Grid now explains what the warnings mean, what it uses the access for, and each step to take.</li>
+      <li>If you allow Grid only in the apps you choose, it tells you when an app isn't on the list and how to add it.</li>
+      <li>On earlier versions of macOS, the setup steps now match the names you see in System Settings.</li>
+    </ul>
+    <h3>Improvements</h3>
+    <ul>
+      <li>The snap preview now has the same rounded corners as your windows on macOS 26 and 27.</li>
+      <li>If macOS is snapping windows too, Grid tells you once and shows where to turn that off.</li>
+      <li>A welcome screen shows how to use Grid and what Grid Pro adds. You'll see it once after updating.</li>
+    </ul>
+    <h3>Fixes</h3>
+    <ul>
+      <li>With Dock auto-hide on, the Dock could stay hidden after your windows had moved out of its way.</li>
+      <li>Fixed rare crashes, such as when a window closed during a title-bar gesture.</li>
+      <li>Fixed the height of snapped windows on some setups with more than one display.</li>
+      <li>Updated Sparkle, which installs Grid's updates, to a version with security fixes.</li>
     </ul>
