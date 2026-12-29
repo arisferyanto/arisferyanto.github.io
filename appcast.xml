@@ -3,6 +3,34 @@
     <channel>
         <title>Grid</title>
         <item>
+            <title>2.0.1</title>
+            <pubDate>Tue, 29 Dec 2026 08:28:24 +0000</pubDate>
+            <description><![CDATA[<h2>Grid 2.0.1</h2>
+<p>Grid 2.0.1 gets Grid ready for macOS 27.3 and fixes several bugs.</p>
+<h3>macOS 27.3</h3>
+<ul>
+  <li>macOS 27.3 changed how you give Grid permission to move windows, and shows five warnings before you can allow it in every app. Grid now explains what the warnings mean, what it uses the access for, and each step to take.</li>
+  <li>If you allow Grid only in the apps you choose, it tells you when an app isn't on the list and how to add it.</li>
+  <li>On earlier versions of macOS, the setup steps now match the names you see in System Settings.</li>
+</ul>
+<h3>Improvements</h3>
+<ul>
+  <li>The snap preview now has the same rounded corners as your windows on macOS 26 and 27.</li>
+  <li>If macOS is snapping windows too, Grid tells you once and shows where to turn that off.</li>
+  <li>A welcome screen shows how to use Grid and what Grid Pro adds. You'll see it once after updating.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+  <li>With Dock auto-hide on, the Dock could stay hidden after your windows had moved out of its way.</li>
+  <li>Fixed rare crashes, such as when a window closed during a title-bar gesture.</li>
+  <li>Fixed the height of snapped windows on some setups with more than one display.</li>
+  <li>Updated Sparkle, which installs Grid's updates, to a version with security fixes.</li>
+</ul>
+]]></description>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://macgrid.app/download/Grid-2.0.1.dmg" sparkle:version="18" sparkle:shortVersionString="2.0.1" type="application/octet-stream" sparkle:edSignature="lM/G3cAQgcwbve7RSROUfiiCnHU/VTl476fzdnDB52wuZLS790tRVvdurmfrLmD9u0HoGAlN7NDP7oHvwkmtDg==" length="4024347"/>
+        </item>
+        <item>
             <title>2.0</title>
             <pubDate>Sat, 05 Dec 2026 19:48:39 +0000</pubDate>
             <description><![CDATA[<h2>Grid 2.0</h2>

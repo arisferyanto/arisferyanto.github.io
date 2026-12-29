@@ -122,7 +122,7 @@
 <section class="band band-dark" id="new">
   <div class="wrap stack-48">
     <div class="intro">
-      <p class="eyebrow">New in Grid {{ g2.version }}</p>
+      <p class="eyebrow">New in Grid 2</p>
       <h2>Rebuilt for today's macOS.</h2>
     </div>
     <div class="new-grid">
@@ -210,7 +210,7 @@
     </div>
     <aside class="releases">
       <h2 class="h-xs">Latest releases</h2>
-      <div><p><b>Grid {{ g2.version }}</b> <span>· {{ g2.release_date | date: "%B %-d, %Y" }}</span></p><p>Free version, layouts for each display, Dock hiding, new menu bar icon.</p></div>
+      <div><p><b>Grid {{ g2.version }}</b> <span>· {{ g2.release_date | date: "%B %-d, %Y" }}</span></p><p>Clearer setup on macOS 27.3, and fixes for Dock hiding and gestures.</p></div>
       {%- for release in site.data.releases limit: 2 %}
       <div><p><b>Grid {{ release.version }}</b> <span>· {{ release.date | date: "%B %-d, %Y" }}</span></p>{{ release.notes | strip_html | truncatewords: 14 | prepend: '<p>' | append: '</p>' }}</div>
       {%- endfor %}
