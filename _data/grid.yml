@@ -11,7 +11,7 @@ paddle:
   product: 634327
   checkout_url: https://buy.paddle.com/product/634327   # used when the Paddle script can't load
 macos:
-  latest: "Tahoe"                         # headline badge
+  latest: "27 Golden Gate"                      # headline badge
   tested: "Sonoma, Sequoia and Tahoe"     # tested-on line
   minimum: "OS X 10.10 Yosemite"
   checked: "December 2026"
