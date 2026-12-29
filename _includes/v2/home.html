@@ -44,7 +44,7 @@
   <div class="wrap strip-grid">
     <p><strong>Shown at an Apple Event</strong><br>Featured on October 18. <a href="https://youtu.be/exM1uajp--A?t=1618" target="_blank" rel="noopener">Watch the clip</a></p>
     <p><strong>Every screen, any orientation</strong><br>Works across multiple displays.</p>
-    <p><strong>Private by design</strong><br>Grid collects no data. Your email is used only to process payment.</p>
+    <p><strong>Stays on your Mac</strong><br>Grid only arranges your windows, and what it knows about them stays on your Mac. <a href="#privacy">More</a></p>
     <p><strong>Install with Homebrew</strong><br><code>brew install grid</code></p>
   </div>
 </section>
@@ -203,6 +203,7 @@
       <div><h3>How many Macs can I use one license on?</h3><p>Up to {{ g.activations }}.</p></div>
       <div><h3>How does the free trial work?</h3><p>Download Grid and every Pro feature works for {{ g.trial_days }} days, with no card or sign-up. When the trial ends, the free features keep working, and you can unlock Pro at any time.</p></div>
       <div><h3>I bought Grid 1. Do I need to pay again?</h3><p>No. If you bought Grid 1, you already have Grid Pro.</p></div>
+      <div id="privacy"><h3>What does Grid do with my data?</h3><p>Grid asks for Accessibility access so it can move and resize windows. It uses it only to arrange your windows. It doesn't open your files, messages, photos or browsing history, or record what you type. What Grid knows about your windows stays on your Mac. Grid goes online only for updates and for licensing through Paddle. When you buy Grid Pro, Paddle handles your email address and payment.</p></div>
       <div><h3>Why isn't Grid on the App Store?</h3><p>Apple requires App Store apps to be sandboxed, and a sandboxed app can't move or resize other apps' windows.</p></div>
       <div><h3>Is paying outside the App Store safe?</h3><p>Checkout is handled by <a href="https://paddle.com" target="_blank" rel="noopener">Paddle</a>, with card, PayPal or Apple Pay.</p></div>
       <div><h3>Which macOS versions are supported?</h3><p>Grid {{ g2.version }} runs on {{ g2.minimum }} and later, including {{ g.macos.latest }}. On older Macs, <a href="{{ g.download_url }}">Grid {{ g.version }}</a> still works back to {{ g.macos.minimum }}.</p></div>
